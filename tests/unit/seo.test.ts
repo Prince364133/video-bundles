@@ -3,7 +3,6 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { siteConfig } from "@/config/site";
 import {
-  buildBreadcrumbSchema,
   buildOrganizationSchema,
   buildPageMetadata,
   serializeJsonLd,
@@ -12,22 +11,17 @@ import {
 describe("SEO metadata, JSON-LD safety, sitemap & robots", () => {
   it("builds route metadata with canonical path and index directives", () => {
     const publicMeta = buildPageMetadata({
-      title: "Catalogue Shell",
-      description: "Explore safe placeholder preview records.",
-      path: "/catalogue",
+      title: "Crimson Romance — Stories that bring people closer.",
+      description: "Preview page",
+      path: "/",
+      absoluteTitle: true,
     });
 
-    expect(publicMeta.title).toBe("Catalogue Shell");
-    expect(publicMeta.alternates?.canonical).toBe("/catalogue");
+    expect(publicMeta.title).toEqual({
+      absolute: "Crimson Romance — Stories that bring people closer.",
+    });
+    expect(publicMeta.alternates?.canonical).toBe("/");
     expect(publicMeta.robots).toEqual({ index: true, follow: true });
-
-    const privateMeta = buildPageMetadata({
-      title: "Admin Governance",
-      description: "Restricted",
-      path: "/admin",
-      noIndex: true,
-    });
-    expect(privateMeta.robots).toEqual({ index: false, follow: false });
   });
 
   it("escapes < characters in serializeJsonLd to prevent script breakout", () => {
@@ -39,33 +33,23 @@ describe("SEO metadata, JSON-LD safety, sitemap & robots", () => {
     expect(raw).toContain("\\u003c/script>");
   });
 
-  it("omits Organization contactPoint when supportEmail is null and locks commerce off", () => {
+  it("keeps commerce and explicit publishing disabled in siteConfig", () => {
     const org = buildOrganizationSchema();
+    expect(org.name).toBe("Crimson Romance");
     expect(org.contactPoint).toBeUndefined();
     expect(siteConfig.commerceEnabled).toBe(false);
     expect(siteConfig.explicitPublishingEnabled).toBe(false);
   });
 
-  it("includes public preview routes in sitemap and blocks /api/, /admin/, /checkout/ in robots", () => {
-    const crumbs = buildBreadcrumbSchema([
-      { label: "Home", href: "/" },
-      { label: "Catalogue Shell" },
-    ]);
-    expect(crumbs["@type"]).toBe("BreadcrumbList");
-
+  it("restricts sitemap to homepage and disallows /api/ in robots", () => {
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls.some((u) => u.endsWith("/catalogue"))).toBe(true);
-    expect(urls.some((u) => u.endsWith("/legal-notices"))).toBe(true);
-    expect(urls.some((u) => u.includes("/admin"))).toBe(false);
-    expect(urls.some((u) => u.includes("/checkout"))).toBe(false);
-    expect(urls.some((u) => u.includes("/api"))).toBe(false);
+    expect(urls).toEqual([`${siteConfig.siteUrl}/`]);
 
     const robotsRules = robots();
     const rule = Array.isArray(robotsRules.rules)
       ? robotsRules.rules[0]
       : robotsRules.rules;
+    expect(rule.allow).toBe("/");
     expect(rule.disallow).toContain("/api/");
-    expect(rule.disallow).toContain("/admin/");
-    expect(rule.disallow).toContain("/checkout/");
   });
 });

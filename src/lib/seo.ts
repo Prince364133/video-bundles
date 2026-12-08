@@ -10,7 +10,7 @@ export interface PageMetadataInput {
 }
 
 /**
- * Generates consistent, self-canonicalized Next.js Metadata across every route.
+ * Generates consistent, self-canonicalized Next.js Metadata.
  */
 export function buildPageMetadata({
   title,
@@ -63,7 +63,7 @@ export function serializeJsonLd(schema: Record<string, unknown>): string {
 }
 
 export function buildOrganizationSchema(): Record<string, unknown> {
-  const base: Record<string, unknown> = {
+  return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.brandName,
@@ -71,17 +71,6 @@ export function buildOrganizationSchema(): Record<string, unknown> {
     description: siteConfig.description,
     logo: `${siteConfig.siteUrl}/icon.svg`,
   };
-
-  if (siteConfig.supportEmail) {
-    base.contactPoint = {
-      "@type": "ContactPoint",
-      contactType: "customer support",
-      email: siteConfig.supportEmail,
-      availableLanguage: ["English"],
-    };
-  }
-
-  return base;
 }
 
 export function buildWebSiteSchema(): Record<string, unknown> {
@@ -92,43 +81,5 @@ export function buildWebSiteSchema(): Record<string, unknown> {
     url: siteConfig.siteUrl,
     description: siteConfig.description,
     inLanguage: siteConfig.language,
-  };
-}
-
-export function buildCollectionPageSchema(
-  itemCount: number,
-  description: string,
-): Record<string, unknown> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: `${siteConfig.brandName} — Preview Catalogue Shell`,
-    url: `${siteConfig.siteUrl}/catalogue`,
-    description,
-    numberOfItems: itemCount,
-    inLanguage: siteConfig.language,
-  };
-}
-
-export function buildBreadcrumbSchema(
-  items: readonly { label: string; href?: string }[],
-): Record<string, unknown> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, idx) => {
-      const element: Record<string, unknown> = {
-        "@type": "ListItem",
-        position: idx + 1,
-        name: item.label,
-      };
-      if (item.href) {
-        element.item =
-          item.href === "/"
-            ? siteConfig.siteUrl
-            : `${siteConfig.siteUrl}${item.href}`;
-      }
-      return element;
-    }),
   };
 }

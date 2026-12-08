@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Clock, Lock } from "lucide-react";
+import { Clock, Lock } from "lucide-react";
 import { getStoryCategoryById } from "@/data/categories";
 import { CatalogueStatusBadge } from "@/components/catalogue/CatalogueStatusBadge";
 import type { PublicationStatus, StoryCategoryId } from "@/types/catalogue";
@@ -31,7 +30,7 @@ export function CatalogueCard({
   const category = getStoryCategoryById(item.categoryId);
 
   return (
-    <article className="editorial-card group flex h-full flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-200 ease-out [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[var(--color-brand-secondary)]/55 [@media(hover:hover)]:hover:shadow-[var(--shadow-card-hover)]">
+    <article className="editorial-card flex h-full flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] shadow-[var(--shadow-card)]">
       <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-blush)]">
         <Image
           src={item.placeholderImageSrc}
@@ -39,7 +38,7 @@ export function CatalogueCard({
           width={800}
           height={600}
           sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
-          className="h-full w-full object-cover transition-transform duration-300 [@media(hover:hover)]:group-hover:scale-[1.03]"
+          className="h-full w-full object-cover"
         />
         <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[var(--radius-sm)] bg-[var(--color-ink-primary)]/85 px-2.5 py-1 font-mono text-[11px] font-semibold text-white">
           <Lock aria-hidden="true" className="h-3 w-3" />
@@ -69,7 +68,7 @@ export function CatalogueCard({
           </p>
         </div>
 
-        <div className="mt-5 space-y-3 border-t border-[var(--color-border-subtle)] pt-4">
+        <div className="mt-5 space-y-2.5 border-t border-[var(--color-border-subtle)] pt-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-ink-secondary)]">
             <span className="inline-flex items-center gap-1">
               <Clock aria-hidden="true" className="h-3.5 w-3.5 text-[var(--color-brand-primary)]" />
@@ -78,13 +77,9 @@ export function CatalogueCard({
             <span>{item.language}</span>
           </div>
 
-          <Link
-            href={`/catalogue/${item.slug}`}
-            className="inline-flex min-h-[44px] w-full items-center justify-between rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-blush)] px-4 py-2 text-sm font-semibold text-[var(--color-brand-primary)] transition-colors hover:border-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary)] hover:text-[var(--color-ink-inverse)]"
-          >
-            <span>View Preview Template</span>
-            <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-          </Link>
+          <p className="rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-blush)] px-3 py-2 text-center text-xs font-medium text-[var(--color-brand-primary)]">
+            Playback &amp; Purchasing Disabled (Preview Only)
+          </p>
         </div>
       </div>
     </article>

@@ -1,10 +1,7 @@
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Container } from "./Container";
 import { BrandLogo } from "./BrandLogo";
-import { NavLinks } from "../navigation/NavLinks";
-import { MobileNavDrawer } from "./MobileNavDrawer";
 
 export function Header() {
   return (
@@ -21,22 +18,9 @@ export function Header() {
           <BrandLogo compact />
         </Link>
 
-        <div className="flex items-center gap-2 lg:gap-4">
-          <nav aria-label="Primary" className="hidden lg:block">
-            <NavLinks orientation="horizontal" />
-          </nav>
-
-          <Link
-            href={siteConfig.adminNavEntry.href}
-            prefetch={false}
-            className="hidden min-h-[44px] items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-brand-primary)] bg-[var(--color-brand-primary)] px-4 py-2 text-sm font-semibold text-[var(--color-ink-inverse)] shadow-[var(--shadow-card)] transition-colors hover:bg-[var(--color-brand-primary-hover)] sm:inline-flex"
-          >
-            <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0" />
-            <span>{siteConfig.adminNavEntry.label}</span>
-          </Link>
-
-          <MobileNavDrawer />
-        </div>
+        <span className="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-blush)] px-3 py-1.5 font-mono text-[11px] font-semibold text-[var(--color-brand-primary)]">
+          Under Review
+        </span>
       </Container>
     </header>
   );
