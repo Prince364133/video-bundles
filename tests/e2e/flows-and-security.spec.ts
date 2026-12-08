@@ -61,9 +61,12 @@ test.describe("Platform preview safety, admin governance RBAC, disabled commerce
     const deliveryJson = (await deliveryRes.json()) as { deliveryUrl?: string };
     expect(deliveryJson.deliveryUrl).toBeUndefined();
 
-    // Unauthenticated /api/admin/* -> 401; /admin -> redirect to /admin/login
+    // Unauthenticated /api/admin/* -> 401; /admin & /admin/integrations -> redirect to /admin/login
     const unauthApi = await page.request.get("/api/admin/catalogue");
     expect(unauthApi.status()).toBe(401);
+
+    await page.goto("/admin/integrations", { waitUntil: "networkidle" });
+    await expect(page).toHaveURL(/\/admin\/login/);
 
     await page.goto("/admin", { waitUntil: "networkidle" });
     await expect(page).toHaveURL(/\/admin\/login/);
@@ -98,7 +101,22 @@ test.describe("Platform preview safety, admin governance RBAC, disabled commerce
     await expect(page.getByText(/CATALOGUE_CREATE/i)).toBeVisible();
     await expect(page.getByText(/CATALOGUE_TRANSITION_BLOCKED/i)).toBeVisible();
 
-    // Sign out and confirm /admin redirects back to login
+    // Verify dedicated /admin/integrations Integration Readiness Matrix renders DISABLED / NOT APPROVED gates
+    await page.goto("/admin/integrations", { waitUntil: "networkidle" });
+    await expect(
+      page.getByRole("heading", { name: /Integration Readiness Matrix/i }),
+    ).toBeVisible();
+    await expect(page.getByText(/DISABLED \/ NOT APPROVED/i).first()).toBeVisible();
+    await expect(
+      page.getByText(/Payment Processor Integration/i),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/Media Storage & Signed Playback Provider/i),
+    ).toBeVisible();
+    await expect(page.getByText(/Legal Counsel Sign-Off/i)).toBeVisible();
+
+    // Return to /admin and sign out -> confirms /admin redirects back to login
+    await page.goto("/admin", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: /Sign Out/i }).click();
     await expect(page).toHaveURL(/\/admin\/login/);
   });

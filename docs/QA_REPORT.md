@@ -13,7 +13,7 @@
 | Security dependency audit | `npm audit` | **PASS** (`0` vulnerabilities) | Verified with proxy CA intact |
 | TypeScript static check | `npm run type-check` (`tsc --noEmit`) | **PASS** (`0` errors) | Strict mode |
 | ESLint check | `npm run lint` (`eslint .`) | **PASS** (`0` errors, `0` warnings) | Includes `@next/next` and React rules |
-| Unit & integration tests | `npm run test` (`vitest run`) | **PASS** (`9` files, `33` tests passed in `13.29s`) | Auth, RBAC, governance, validation, UI & routes |
+| Unit & integration tests | `npm run test` (`vitest run`) | **PASS** (`9` files, `33` tests passed in `13.55s`) | Auth, RBAC, governance, validation, UI & routes |
 | Production build | `npm run build` (`next build`) | **PASS** (`0` errors, `0` warnings) | `19` static outputs + API routes + `ƒ Proxy` |
 | Playwright E2E suite | `npm run test:e2e -- --reporter=list` | **PASS** (`6 passed` in `1.6m`) | Responsive, `@axe-core`, keyboard, RBAC, SEO, Web Vitals |
 
@@ -62,8 +62,8 @@
 - Confirmed `/catalogue` filters safely and navigates to `/catalogue/[slug]`, displaying **Media Playback Disabled** and **Commerce Placeholder — Purchasing Disabled**.
 - Confirmed `/legal-notices` records submissions via `POST /api/legal-reports`.
 - Confirmed `POST /api/checkout/session`, `POST /api/webhooks/180`, and `GET /api/delivery` fail closed with `503` and no `deliveryUrl`.
-- Confirmed unauthenticated `/api/admin/catalogue` returns `401` and `/admin` redirects to `/admin/login`.
-- Confirmed authenticated `ADMIN` login, default `DRAFT` record creation, server rejection of premature `DRAFT -> APPROVED` transition, audit trail visibility (`CATALOGUE_CREATE`, `CATALOGUE_TRANSITION_BLOCKED`), and sign-out session termination.
+- Confirmed unauthenticated `/api/admin/catalogue` returns `401` and both `/admin` and `/admin/integrations` redirect to `/admin/login`.
+- Confirmed authenticated `ADMIN` login, default `DRAFT` record creation, server rejection of premature `DRAFT -> APPROVED` transition, audit trail visibility (`CATALOGUE_CREATE`, `CATALOGUE_TRANSITION_BLOCKED`), dedicated `/admin/integrations` readiness matrix (`DISABLED / NOT APPROVED` across Payment Processor, Media Storage, and Legal Counsel Sign-Off), and sign-out session termination.
 
 ### 3.4 Technical SEO & Measured Core Web Vitals (Local Production Server)
 - `/sitemap.xml`: `200 OK` (lists public preview routes; excludes `/admin`).
@@ -71,8 +71,8 @@
 - `/opengraph-image`: `200 OK` (`image/png`).
 - `/missing-preview-route`: Custom `404` branded recovery page.
 - **Measured Chromium Web Vitals (`1280×900`):**
-  - `/`: `TTFB = 10ms`, `FCP = 224ms`, `LCP = 224ms`, `CLS = 0`
-  - `/catalogue`: `TTFB = 84ms`, `FCP = 268ms`, `LCP = 268ms`, `CLS = 0`
+  - `/`: `TTFB = 10ms`, `FCP = 236ms`, `LCP = 236ms`, `CLS = 0`
+  - `/catalogue`: `TTFB = 43ms`, `FCP = 224ms`, `LCP = 224ms`, `CLS = 0`
 
 ---
 

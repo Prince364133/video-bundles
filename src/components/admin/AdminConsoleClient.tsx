@@ -5,7 +5,6 @@ import {
   AlertTriangle,
   FileLock2,
   History,
-  Lock,
   LogOut,
   Plus,
   ShieldCheck,
@@ -18,10 +17,11 @@ import {
 } from "@/lib/catalogue-governance";
 import type { DisabledIntegrationBoundary } from "@/lib/commerce-lock";
 import { cn } from "@/lib/cn";
+import { IntegrationReadinessMatrix } from "@/components/admin/IntegrationReadinessMatrix";
 import { CatalogueStatusBadge } from "@/components/catalogue/CatalogueStatusBadge";
 import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
 import { Input, Select, Textarea } from "@/components/ui/FormControls";
 import {
@@ -939,29 +939,17 @@ export function AdminConsoleClient({
       ) : null}
 
       {activeTab === "integrations" ? (
-        <div className="grid gap-5 md:grid-cols-2">
-          {integrationPlaceholders.map((item) => (
-            <Card key={item.id} tone="blush">
-              <CardHeader>
-                <Badge tone="warning" icon={<Lock className="h-3.5 w-3.5" />}>
-                  {item.status}
-                </Badge>
-                <h2 className="pt-2 font-serif text-xl font-semibold">
-                  {item.name}
-                </h2>
-              </CardHeader>
-              <CardBody>
-                <p className="text-sm text-[var(--color-ink-secondary)]">
-                  {item.summary}
-                </p>
-                <ul className="list-disc space-y-1 pl-5 text-xs text-[var(--color-ink-primary)]">
-                  {item.prerequisites.map((req) => (
-                    <li key={req}>{req}</li>
-                  ))}
-                </ul>
-              </CardBody>
-            </Card>
-          ))}
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-[var(--color-ink-secondary)]">
+              Read-only integration compliance gates. Commerce and media
+              delivery remain locked until written clearances are verified.
+            </p>
+            <ButtonLink href="/admin/integrations" variant="secondary" size="sm">
+              <span>Open Standalone Readiness Route</span>
+            </ButtonLink>
+          </div>
+          <IntegrationReadinessMatrix items={integrationPlaceholders} />
         </div>
       ) : null}
     </div>
