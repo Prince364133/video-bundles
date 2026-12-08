@@ -15,7 +15,7 @@
 
 ## 2. Static Assets & Data Minimization (`public/`)
 
-- `public/images/editorial/` contains only 4 non-explicit visual assets (`hero-crimson-romance.jpg`, `editorial-connection-hands.jpg`, `editorial-evening-lanterns.svg`, `editorial-letters-journal.svg`).
+- `public/images/editorial/` contains only 6 local non-explicit visual assets (`hero-crimson-romance.jpg`, `editorial-connection-hands.jpg`, `editorial-evening-lanterns.svg`, `editorial-letters-journal.svg`, `editorial-monsoon-chai.svg`, `editorial-courtyard-diyas.svg`) — zero unverified third-party Internet URLs.
 - Zero identity documents, explicit videos, legacy ebook images, Google Drive delivery links, `MetaPixel` scripts, or `180 Pay` frontend SDKs remain in `src/` or `public/`.
 
 ---

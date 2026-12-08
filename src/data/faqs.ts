@@ -3,37 +3,37 @@ import type { FaqEntry } from "@/types/catalogue";
 export const helpFaqs: readonly FaqEntry[] = [
   {
     id: "preview-status",
-    question: "Why is this platform currently marked as an Under-Review Preview?",
+    question: "Why is Crimson Romance presented as a non-transactional preview?",
     answer:
-      "Crimson Romance is operating strictly as a non-transactional design preview while legal counsel, content-rights documentation, performer consent verification, hosting-provider policies, and payment-processor approvals remain under formal review. No commercial catalogue is active for sale or streaming.",
+      "Crimson Romance showcases our Indian-English & Hinglish romantic editorial vision while legal counsel, distribution rights, performer consents, hosting-provider policies, and payment approvals remain unobtained. Zero commercial content is for sale or active streaming.",
     category: "platform",
   },
   {
     id: "can-i-purchase-or-stream",
     question: "Can I purchase an offer or watch commercial video content right now?",
     answer:
-      "No. Checkout, payment processing, and media playback/delivery are completely disabled in this preview. Preview cards use safe, non-explicit editorial placeholders solely to present our brand direction.",
+      "No. Checkout, payment processing, and media playback remain disabled. Every gallery card displays curated, non-explicit local visuals and conceptual Hinglish preview notes only.",
     category: "platform",
   },
   {
     id: "editorial-standards",
-    question: "What editorial and consent standards govern future submissions?",
+    question: "What standards govern future content and imagery?",
     answer:
-      "Any future submission must pass documented rights ownership verification, verified adult performer age checks, documented informed consent, independent legal review, territory clearance, written hosting-provider acceptance, and written payment-provider approval.",
+      "Every submission must hold documented ownership rights, verified adult performer age checks, documented informed consent, independent legal review, territory clearance, and written hosting and payment-provider acceptance.",
     category: "standards",
   },
   {
     id: "privacy-data-minimisation",
-    question: "What personal information does this preview collect?",
+    question: "What personal information does this homepage collect?",
     answer:
-      "This homepage preview collects zero user registrations, loads zero third-party advertising pixels, and contains no active forms or payment flows.",
+      "Zero user accounts, zero checkout forms, and zero third-party advertising trackers run on this page.",
     category: "privacy",
   },
   {
     id: "future-payments-and-hosting",
     question: "Which payment and media providers are currently integrated?",
     answer:
-      "None are active. Payment processing and media delivery remain completely disabled until each provider's compliance team reviews the finalized business model and issues written approval.",
+      "None are active. Payment and media API routes remain intentionally locked (503) until written provider approvals are formally received.",
     category: "platform",
   },
 ] as const;

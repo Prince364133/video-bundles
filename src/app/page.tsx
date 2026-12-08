@@ -30,7 +30,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
-  const previewHighlights = initialCatalogueRecords.slice(0, 3);
+  const previewHighlights = initialCatalogueRecords;
   const previewFaqs = helpFaqs.map((faq) => ({
     id: faq.id,
     question: faq.question,
@@ -40,27 +40,45 @@ export default function HomePage() {
   const editorialPillars = [
     {
       icon: HeartHandshake,
-      title: "Dignified Storytelling",
+      title: "Dil Se Storytelling ❤️",
       detail:
-        "Warm, emotionally resonant romance and relationship experiences without cheap visual clichés.",
+        "Warm Indian-English & Hinglish romance with emotional depth and zero cheap adult-site noise.",
     },
     {
       icon: FileCheck2,
-      title: "Rights & Consent First",
+      title: "Rights & Consent First 💌",
       detail:
         "Commercial distribution remains paused until documented ownership, age, and consent checks are verified.",
     },
     {
       icon: ShieldCheck,
-      title: "Legal & Provider Review",
+      title: "Standards & Trust 🕯️",
       detail:
         "No live payment processor or media delivery activates without written compliance sign-off.",
     },
     {
       icon: Lock,
-      title: "Privacy-Conscious Design",
+      title: "Peaceful & Private ✨",
       detail:
-        "Zero third-party ad trackers, no checkout collection, and strictly non-explicit editorial visuals.",
+        "Zero third-party ad trackers, no checkout collection, and strictly restrained editorial visuals.",
+    },
+  ] as const;
+
+  const hinglishVerses = [
+    {
+      tag: "❤️ Dil Ki Baat",
+      line: "“Kuch baatein lafzon mein nahi, sirf aankhon ki khamoshi mein samajh aati hain.”",
+      caption: "Moments of unspoken closeness — warm, gentle, and unforgettable.",
+    },
+    {
+      tag: "🕯️ Shaam Ka Sukoon",
+      line: "“Tez bhaagti duniya mein, ek aisi shaam jahan sirf tum, sukoon aur pyaar ho.”",
+      caption: "Unhurried evenings built around real presence and tenderness.",
+    },
+    {
+      tag: "🌹 Pyaar Aur Saath",
+      line: "“Asli mohabbat woh hai jo dil ko sukoon de aur har lamhe ko khaas bana de.”",
+      caption: "Graceful romance crafted with warmth, care, and mutual respect.",
     },
   ] as const;
 
@@ -73,7 +91,7 @@ export default function HomePage() {
         <Container className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-6 lg:col-span-6">
             <Badge tone="brand" icon={<Sparkles className="h-3.5 w-3.5" />}>
-              Editorial Showcase
+              Editorial Showcase ❤️✨
             </Badge>
 
             <h1 className="max-w-[16ch] font-serif text-[length:var(--text-display)] font-semibold leading-[var(--leading-display)] tracking-tight text-[var(--color-ink-primary)]">
@@ -84,13 +102,18 @@ export default function HomePage() {
               {siteConfig.description}
             </p>
 
+            <p className="max-w-[46ch] border-l-2 border-[var(--color-brand-primary)] pl-4 font-serif text-lg italic leading-relaxed text-[var(--color-brand-primary)]">
+              “Dil se dil tak — har shaam ek khoobsurat kahaani, har mulaqat ek
+              pyaar bhara ehsaas.” 🌹🕯️
+            </p>
+
             <div className="flex flex-wrap gap-3 pt-1">
               <ButtonLink href="#preview-catalogue" size="lg">
-                <span>View Editorial Preview</span>
+                <span>View Romantic Gallery ❤️</span>
                 <ArrowDown aria-hidden="true" className="h-4 w-4" />
               </ButtonLink>
               <ButtonLink href="#editorial-standards" variant="secondary" size="lg">
-                Our Editorial Standards
+                Romantic Verses &amp; Promise 🌹
               </ButtonLink>
             </div>
           </div>
@@ -140,10 +163,10 @@ export default function HomePage() {
         <Container className="space-y-8">
           <div className="space-y-2">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-brand-primary)]">
-              Curated Themes
+              Curated Themes • Dil Ki Duniya 🌙
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
-              A thoughtful approach to connection
+              A thoughtful approach to connection ❤️
             </h2>
           </div>
 
@@ -170,20 +193,20 @@ export default function HomePage() {
         </Container>
       </SectionWrapper>
 
-      {/* 4. Safe Placeholder Preview */}
+      {/* 4. Visual Editorial & Hinglish Gallery */}
       <SectionWrapper id="preview-catalogue" surface="blush">
         <Container className="space-y-8">
-          <div className="max-w-[60ch] space-y-2">
+          <div className="max-w-[64ch] space-y-2">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-brand-primary)]">
-              Safe Preview Selection
+              Visual Editorial Gallery &amp; Hinglish Moods 🌹✨
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
-              Placeholder concepts under review
+              Warm evenings, quiet love notes &amp; safe preview concepts
             </h2>
             <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
-              All cards below are non-explicit editorial placeholders illustrating
-              our tone and aesthetic. No live video links or purchase actions are
-              exposed.
+              Pyaar bhare lamhe aur Indian evening aesthetics — all six cards
+              use curated, non-explicit local artwork. No live video links or
+              purchase actions are exposed.
             </p>
           </div>
 
@@ -195,33 +218,64 @@ export default function HomePage() {
         </Container>
       </SectionWrapper>
 
-      {/* 5. Editorial & Compliance Standards Highlight */}
+      {/* 5. Romantic Hinglish Lines & Editorial Promise */}
       <SectionWrapper id="editorial-standards" surface="wine">
-        <Container className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-4 lg:col-span-6">
-            <Badge tone="brand">Non-Transactional Preview Policy</Badge>
-            <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)] text-white">
-              Publication and commerce stay locked until every approval is verified
-            </h2>
-            <p className="text-base leading-relaxed text-[var(--color-ink-inverse-blush)]/90">
-              No commercial catalogue is published or sold until documented
-              ownership rights, performer age verification, informed consent,
-              independent legal classification, territory restrictions, and
-              written payment and hosting-provider approvals are formally secured.
-            </p>
+        <Container className="space-y-10">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="space-y-4 lg:col-span-6">
+              <Badge tone="brand">Prem, Ehsaas &amp; Editorial Promise 💌</Badge>
+              <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)] text-white">
+                Pyaar sirf alfaaz nahi, ek sukoon bhari maujoodgi hai ❤️
+              </h2>
+              <p className="text-base leading-relaxed text-[var(--color-ink-inverse-blush)]/90">
+                Crafted in Indian English &amp; Hinglish for moments filled with
+                warmth, respect, and quiet romance. Publication and commerce
+                stay locked until documented ownership rights, age
+                verification, consent, and written provider approvals are secured.
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
+              <div className="overflow-hidden rounded-[var(--radius-xl)] border border-white/20 bg-[var(--color-brand-primary)] shadow-[var(--shadow-drawer)]">
+                <Image
+                  src="/images/editorial/editorial-connection-hands.jpg"
+                  alt="Couple's hands resting gently across a white linen cafe table beside coffee cups and stationery tied with a crimson ribbon"
+                  width={800}
+                  height={600}
+                  sizes="(max-width: 640px) 100vw, 280px"
+                  className="aspect-[4/3] h-auto w-full object-cover"
+                />
+              </div>
+              <div className="overflow-hidden rounded-[var(--radius-xl)] border border-white/20 bg-[var(--color-brand-primary)] shadow-[var(--shadow-drawer)]">
+                <Image
+                  src="/images/editorial/editorial-monsoon-chai.svg"
+                  alt="Steaming chai cups beside an antique brass lantern and crimson rose petals on a rainy veranda"
+                  width={800}
+                  height={600}
+                  sizes="(max-width: 640px) 100vw, 280px"
+                  className="aspect-[4/3] h-auto w-full object-cover"
+                />
+              </div>
+            </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-white/20 bg-[var(--color-brand-primary)] shadow-[var(--shadow-drawer)]">
-              <Image
-                src="/images/editorial/editorial-connection-hands.jpg"
-                alt="Couple's hands resting gently across a white linen cafe table beside coffee cups and stationery tied with a crimson ribbon"
-                width={1200}
-                height={900}
-                sizes="(max-width: 1024px) 100vw, 560px"
-                className="aspect-[4/3] h-auto w-full object-cover"
-              />
-            </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {hinglishVerses.map((verse) => (
+              <div
+                key={verse.tag}
+                className="rounded-[var(--radius-xl)] border border-white/15 bg-white/10 p-5 backdrop-blur-sm"
+              >
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-rose-light)]">
+                  {verse.tag}
+                </p>
+                <p className="mt-2 font-serif text-lg italic leading-snug text-white">
+                  {verse.line}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-inverse-blush)]/85">
+                  {verse.caption}
+                </p>
+              </div>
+            ))}
           </div>
         </Container>
       </SectionWrapper>
@@ -231,7 +285,7 @@ export default function HomePage() {
         <Container variant="reading" className="space-y-8">
           <div className="space-y-2 text-center">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-brand-primary)]">
-              Platform Transparency
+              Platform Transparency 🕯️
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
               Common preview &amp; status questions

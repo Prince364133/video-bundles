@@ -1,40 +1,40 @@
 import type { StoryCategory } from "@/types/catalogue";
 
 /**
- * Editorial story categories for the Crimson Romance non-transactional preview.
+ * Editorial story categories with warm Hinglish & Indian-English romance copy.
  */
 export const storyCategories: readonly StoryCategory[] = [
   {
     id: "romantic-narratives",
     order: 1,
-    name: "Romantic Short Stories",
+    name: "Mohabbat & Short Stories 💌",
     shortName: "Short Stories",
     description:
-      "Tasteful, character-driven narratives exploring closeness, patience, and quiet emotional turning points.",
+      "Dil ke unkahe alfaaz — warm, character-driven romantic tales full of patience, chemistry, and quiet moments.",
   },
   {
     id: "meaningful-conversations",
     order: 2,
-    name: "Meaningful Conversations",
+    name: "Dil Ki Baatein ❤️",
     shortName: "Conversations",
     description:
-      "Guided prompts and reflective dialogues designed to help couples listen deeply and reconnect.",
+      "Chai ke saath sachchi baatein — thoughtful dialogue prompts helping couples listen closely and feel truly understood.",
   },
   {
     id: "date-night-experiences",
     order: 3,
-    name: "Date-Night Experiences",
+    name: "Shaam & Date Nights 🕯️",
     shortName: "Date Nights",
     description:
-      "Calm, low-effort evening rituals—letters, shared dinners, and thoughtful atmosphere cues.",
+      "Sukoon bhari shaam — candlelit courtyard ideas, rain-washed balcony walks, and unhurried time together.",
   },
   {
     id: "relationship-craft",
     order: 4,
-    name: "Relationship Craft",
+    name: "Prem, Trust & Care 🌹",
     shortName: "Relationship Craft",
     description:
-      "Evidence-informed communication essays on trust, healthy boundaries, and lasting warmth.",
+      "Pyaar aur bharose ka saath — Indian-English reflections on tenderness, mutual respect, and lasting warmth.",
   },
 ] as const;
 

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" role="img" aria-label="Steaming monsoon chai cups beside a warm antique brass lantern and crimson rose petals on a white veranda table">
+  <defs>
+    <linearGradient id="monsoonSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#251D20" />
+      <stop offset="55%" stop-color="#4B1926" />
+      <stop offset="100%" stop-color="#7A0B22" />
+    </linearGradient>
+    <radialGradient id="teaGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7F7" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#F7C5CE" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#A30F2D" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#monsoonSky)" />
+
+  <!-- Subtle diagonal monsoon rain lines -->
+  <g stroke="#FFF7F7" stroke-opacity="0.16" stroke-width="1.5" stroke-linecap="round">
+    <line x1="90" y1="40" x2="60" y2="110" />
+    <line x1="175" y1="75" x2="145" y2="150" />
+    <line x1="270" y1="30" x2="245" y2="100" />
+    <line x1="530" y1="45" x2="500" y2="120" />
+    <line x1="635" y1="80" x2="605" y2="155" />
+    <line x1="715" y1="35" x2="685" y2="110" />
+  </g>
+
+  <!-- Scalloped Indian balcony arch silhouette -->
+  <path d="M0 320 H800 V600 H0 Z" fill="#FFF7F7" />
+  <path d="M120 600 V190 C120 95 290 70 400 45 C510 70 680 95 680 190 V600" stroke="#A30F2D" stroke-opacity="0.22" stroke-width="3" fill="#FFF7F7" fill-opacity="0.06" />
+
+  <!-- White linen veranda table -->
+  <rect x="60" y="340" width="680" height="230" rx="18" fill="#FFFFFF" stroke="#F0DCE0" stroke-width="2" />
+  <rect x="90" y="365" width="620" height="180" rx="12" fill="#FFF7F7" />
+
+  <!-- Warm glowing lantern halo -->
+  <circle cx="400" cy="285" r="110" fill="url(#teaGlow)" />
+
+  <!-- Antique lantern center -->
+  <rect x="370" y="215" width="60" height="105" rx="10" fill="#FFFFFF" stroke="#A30F2D" stroke-width="3" />
+  <path d="M380 215 Q400 185 420 215" stroke="#A30F2D" stroke-width="3" fill="none" />
+  <ellipse cx="400" cy="272" rx="14" ry="26" fill="#D92745" opacity="0.78" />
+  <ellipse cx="400" cy="276" rx="7" ry="14" fill="#FFF7F7" />
+
+  <!-- Two kulhad/chai cups side by side -->
+  <g transform="translate(215 390)">
+    <path d="M8 22 C8 85 24 105 55 105 C86 105 102 85 102 22 Z" fill="#FFFFFF" stroke="#A30F2D" stroke-width="2.5" />
+    <ellipse cx="55" cy="22" rx="47" ry="12" fill="#F6E2E5" stroke="#A30F2D" stroke-width="2" />
+    <path d="M100 38 C122 38 122 72 98 76" stroke="#A30F2D" stroke-width="2.5" fill="none" />
+    <path d="M38 -4 Q48 -24 38 -44" stroke="#D92745" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M62 -8 Q72 -28 62 -50" stroke="#A30F2D" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <g transform="translate(475 390)">
+    <path d="M8 22 C8 85 24 105 55 105 C86 105 102 85 102 22 Z" fill="#FFFFFF" stroke="#A30F2D" stroke-width="2.5" />
+    <ellipse cx="55" cy="22" rx="47" ry="12" fill="#F6E2E5" stroke="#A30F2D" stroke-width="2" />
+    <path d="M10 38 C-12 38 -12 72 12 76" stroke="#A30F2D" stroke-width="2.5" fill="none" />
+    <path d="M44 -4 Q34 -24 44 -44" stroke="#D92745" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M68 -8 Q58 -28 68 -50" stroke="#A30F2D" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Crimson rose petals on linen -->
+  <ellipse cx="362" cy="492" rx="14" ry="8" transform="rotate(-18 362 492)" fill="#A30F2D" />
+  <ellipse cx="395" cy="508" rx="11" ry="7" transform="rotate(22 395 508)" fill="#D92745" />
+  <ellipse cx="432" cy="494" rx="13" ry="7" transform="rotate(-12 432 494)" fill="#7A0B22" />
+</svg>

@@ -1,30 +1,30 @@
 import type { CatalogueRecord } from "@/types/catalogue";
 
 /**
- * Safe placeholder catalogue records for the non-transactional platform preview.
+ * Safe, non-explicit editorial preview placeholders with Indian-English & Hinglish
+ * romantic lines across 6 local visuals in /public/images/editorial/.
  *
  * CRITICAL COMPLIANCE RULE:
  * - Zero explicit material, zero public video streams, zero Drive links, and zero purchase claims.
- * - Every seeded item starts in an unpublished preview review state (DRAFT / UNDER_REVIEW /
- *   LEGAL_REVIEW / PROVIDER_REVIEW) — never APPROVED — until documented rights, performer age,
- *   consent, legal counsel, territory, and hosting-provider approvals are verified.
+ * - Every record remains unpublished (DRAFT / UNDER_REVIEW / LEGAL_REVIEW / PROVIDER_REVIEW)
+ *   and non-transactional.
  */
 export const initialCatalogueRecords: readonly CatalogueRecord[] = [
   {
     id: "CR-0001",
-    slug: "letters-across-the-courtyard",
-    internalTitle: "Placeholder: Letters Across the Courtyard",
-    publicTitle: "Letters Across the Courtyard",
+    slug: "barish-chai-and-unkahe-alfaaz",
+    internalTitle: "Placeholder: Barish, Chai & Unkahe Alfaaz",
+    publicTitle: "Barish, Chai & Unkahe Alfaaz ☕❤️",
     description:
-      "A quiet two-person correspondence narrative exploring patience, thoughtful gestures, and staying attentive across long distances.",
+      "\"Baarish ki boondein aur do cup garam chai\" — two hearts slowing down on a quiet veranda as the evening rain brings unspoken affection closer.",
     categoryId: "romantic-narratives",
     contentSource: "Internal Editorial Placeholder Studio",
-    durationLabel: "Editorial preview template",
-    language: "English",
-    contentDescriptor: "Non-explicit romantic drama (Placeholder)",
-    placeholderImageSrc: "/images/editorial/hero-crimson-romance.jpg",
+    durationLabel: "Hinglish Editorial Preview",
+    language: "Indian English / Hinglish",
+    contentDescriptor: "Non-explicit romantic vignette (Placeholder)",
+    placeholderImageSrc: "/images/editorial/editorial-monsoon-chai.svg",
     placeholderImageAlt:
-      "Candlelit linen dinner table for two with crimson roses on a quiet evening terrace",
+      "Steaming chai cups beside a warm antique brass lantern and crimson rose petals on a rainy veranda",
     isPlaceholderPreview: true,
     rightsDocumentationStatus: "PENDING_REVIEW",
     performerAgeVerificationStatus: "PENDING_REVIEW",
@@ -43,14 +43,14 @@ export const initialCatalogueRecords: readonly CatalogueRecord[] = [
   {
     id: "CR-0002",
     slug: "sunday-morning-table",
-    internalTitle: "Placeholder: Sunday Morning Table",
-    publicTitle: "Sunday Morning Table",
+    internalTitle: "Placeholder: Sunday Morning Table & Dil Se",
+    publicTitle: "Sunday Morning & Dil Ki Baat 💌",
     description:
-      "Guided conversation themes for unhurried weekend mornings—asking better questions, active listening, and small rituals of appreciation.",
+      "\"Bina jaldi ke, sirf tum aur main\" — lingering morning coffee, soft laughter, and small handwritten notes tied with a crimson ribbon.",
     categoryId: "meaningful-conversations",
     contentSource: "Internal Editorial Placeholder Studio",
-    durationLabel: "Editorial preview template",
-    language: "English",
+    durationLabel: "Hinglish Editorial Preview",
+    language: "Indian English / Hinglish",
     contentDescriptor: "Non-explicit conversation guide (Placeholder)",
     placeholderImageSrc: "/images/editorial/editorial-connection-hands.jpg",
     placeholderImageAlt:
@@ -72,19 +72,19 @@ export const initialCatalogueRecords: readonly CatalogueRecord[] = [
   },
   {
     id: "CR-0003",
-    slug: "lanterns-after-dusk",
-    internalTitle: "Placeholder: Lanterns After Dusk",
-    publicTitle: "Lanterns After Dusk",
+    slug: "shaam-ke-diyon-ki-roshni",
+    internalTitle: "Placeholder: Shaam Ke Diyon Ki Roshni",
+    publicTitle: "Shaam Ke Diyon Ki Roshni 🕯️🌹",
     description:
-      "An atmospheric evening walk outline with music-free quiet reflection cues designed for deliberate, unhurried time together.",
+      "\"Har diya ek nayi dua, har gulab ek pyar bhara ehsaas\" — floating crimson rose blooms, golden courtyard glow, and unhurried evening warmth.",
     categoryId: "date-night-experiences",
     contentSource: "Internal Editorial Placeholder Studio",
-    durationLabel: "Editorial preview template",
-    language: "English",
+    durationLabel: "Hinglish Editorial Preview",
+    language: "Indian English / Hinglish",
     contentDescriptor: "Non-explicit date-night concept (Placeholder)",
-    placeholderImageSrc: "/images/editorial/editorial-evening-lanterns.svg",
+    placeholderImageSrc: "/images/editorial/editorial-courtyard-diyas.svg",
     placeholderImageAlt:
-      "Warm stone courtyard at dusk lit by glowing glass lanterns and crimson blooms",
+      "Heritage courtyard at dusk with glowing diyas and floating crimson rose blooms",
     isPlaceholderPreview: true,
     rightsDocumentationStatus: "NOT_SUBMITTED",
     performerAgeVerificationStatus: "NOT_VERIFIED",
@@ -102,19 +102,19 @@ export const initialCatalogueRecords: readonly CatalogueRecord[] = [
   },
   {
     id: "CR-0004",
-    slug: "notes-on-trust-and-boundaries",
-    internalTitle: "Placeholder: Notes on Trust & Boundaries",
-    publicTitle: "Notes on Trust & Boundaries",
+    slug: "terrace-dinner-and-gulab",
+    internalTitle: "Placeholder: Terrace Dinner & Gulab",
+    publicTitle: "Candlelit Terrace & Gulab 🌹✨",
     description:
-      "Practical relationship reflections covering mutual consent, emotional clarity, and navigating difficult conversations with warmth.",
-    categoryId: "relationship-craft",
+      "\"Chaandni raat aur pyaar bhari khamoshi\" — an intimate candlelit dinner setting adorned with deep crimson roses on a quiet terrace.",
+    categoryId: "date-night-experiences",
     contentSource: "Internal Editorial Placeholder Studio",
-    durationLabel: "Editorial preview template",
-    language: "English",
-    contentDescriptor: "Non-explicit relationship reflection (Placeholder)",
-    placeholderImageSrc: "/images/editorial/editorial-letters-journal.svg",
+    durationLabel: "Hinglish Editorial Preview",
+    language: "Indian English / Hinglish",
+    contentDescriptor: "Non-explicit romantic concept (Placeholder)",
+    placeholderImageSrc: "/images/editorial/hero-crimson-romance.jpg",
     placeholderImageAlt:
-      "Linen-bound journal, cream stationery, crimson wax seal, and single red rose on blush cotton",
+      "Candlelit linen dinner table for two with crimson roses on a quiet evening terrace",
     isPlaceholderPreview: true,
     rightsDocumentationStatus: "PENDING_REVIEW",
     performerAgeVerificationStatus: "PENDING_REVIEW",
@@ -132,19 +132,19 @@ export const initialCatalogueRecords: readonly CatalogueRecord[] = [
   },
   {
     id: "CR-0005",
-    slug: "quiet-city-evenings",
-    internalTitle: "Placeholder: Quiet City Evenings",
-    publicTitle: "Quiet City Evenings",
+    slug: "lanterns-after-dusk",
+    internalTitle: "Placeholder: Lanterns After Dusk",
+    publicTitle: "Shaam Aur Sukoon (Lanterns) 🌙",
     description:
-      "A warm vignette celebrating shared silence, small thoughtful favors, and unhurried presence after busy workweeks.",
+      "\"Jab shor kam ho jaaye aur sirf dil ki aawaaz sunai de\" — an evening reflection on staying close after hectic weekdays.",
     categoryId: "romantic-narratives",
     contentSource: "Internal Editorial Placeholder Studio",
-    durationLabel: "Editorial preview template",
-    language: "English",
+    durationLabel: "Hinglish Editorial Preview",
+    language: "Indian English / Hinglish",
     contentDescriptor: "Non-explicit romantic vignette (Placeholder)",
-    placeholderImageSrc: "/images/editorial/hero-crimson-romance.jpg",
+    placeholderImageSrc: "/images/editorial/editorial-evening-lanterns.svg",
     placeholderImageAlt:
-      "Candlelit linen dinner setting on an evening terrace with crimson garden roses",
+      "Warm stone courtyard at dusk lit by glowing glass lanterns and crimson blooms",
     isPlaceholderPreview: true,
     rightsDocumentationStatus: "NOT_SUBMITTED",
     performerAgeVerificationStatus: "NOT_VERIFIED",
@@ -162,19 +162,19 @@ export const initialCatalogueRecords: readonly CatalogueRecord[] = [
   },
   {
     id: "CR-0006",
-    slug: "shared-rituals-for-long-distance",
-    internalTitle: "Placeholder: Shared Rituals for Long Distance",
-    publicTitle: "Shared Rituals for Long Distance",
+    slug: "kagaz-par-dil-ki-dastaan",
+    internalTitle: "Placeholder: Kagaz Par Dil Ki Dastaan",
+    publicTitle: "Kagaz Par Dil Ki Dastaan 📖❤️",
     description:
-      "Thoughtful rhythms for couples living apart—handwritten prompts, scheduled check-ins, and intentional shared evenings.",
-    categoryId: "date-night-experiences",
+      "\"Jo baatein zubaan pe na aa sakein, woh khat mein likh dena\" — timeless handwritten love letters, trust, and caring across long distances.",
+    categoryId: "relationship-craft",
     contentSource: "Internal Editorial Placeholder Studio",
-    durationLabel: "Editorial preview template",
-    language: "English",
-    contentDescriptor: "Non-explicit relationship guide (Placeholder)",
-    placeholderImageSrc: "/images/editorial/editorial-connection-hands.jpg",
+    durationLabel: "Hinglish Editorial Preview",
+    language: "Indian English / Hinglish",
+    contentDescriptor: "Non-explicit relationship reflection (Placeholder)",
+    placeholderImageSrc: "/images/editorial/editorial-letters-journal.svg",
     placeholderImageAlt:
-      "Hands resting beside coffee cups and a ribbon-tied handwritten note on crisp linen",
+      "Linen-bound journal, cream stationery, crimson wax seal, and single red rose on blush cotton",
     isPlaceholderPreview: true,
     rightsDocumentationStatus: "NOT_SUBMITTED",
     performerAgeVerificationStatus: "NOT_VERIFIED",

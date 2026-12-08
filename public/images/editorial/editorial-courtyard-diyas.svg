@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" role="img" aria-label="Heritage courtyard at dusk with floating crimson rose blooms and warm glowing diyas">
+  <defs>
+    <linearGradient id="courtyardSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#360916" />
+      <stop offset="50%" stop-color="#6E0C21" />
+      <stop offset="100%" stop-color="#A30F2D" />
+    </linearGradient>
+    <radialGradient id="diyaHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7F7" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#FFD4DC" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#D92745" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#courtyardSky)" />
+
+  <!-- Heritage courtyard base -->
+  <path d="M0 320 H800 V600 H0 Z" fill="#FFF7F7" />
+  <rect x="44" y="348" width="712" height="212" rx="22" fill="#FFFFFF" stroke="#F0DCE0" stroke-width="2" />
+
+  <!-- Archway silhouette -->
+  <path d="M180 320 V150 C180 75 310 60 400 38 C490 60 620 75 620 150 V320" fill="#FFF7F7" fill-opacity="0.12" stroke="#FFF7F7" stroke-opacity="0.35" stroke-width="2.5" />
+
+  <!-- Shallow lotus/urli rose bowl in center -->
+  <ellipse cx="400" cy="450" rx="180" ry="52" fill="#FDECEE" stroke="#A30F2D" stroke-width="2.5" />
+  <ellipse cx="400" cy="442" rx="154" ry="38" fill="#FFF7F7" stroke="#D92745" stroke-opacity="0.4" stroke-width="2" />
+
+  <!-- Floating crimson roses inside bowl -->
+  <circle cx="330" cy="440" r="18" fill="#A30F2D" />
+  <circle cx="336" cy="436" r="9" fill="#D92745" />
+  <circle cx="400" cy="428" r="22" fill="#7A0B22" />
+  <circle cx="405" cy="424" r="12" fill="#D92745" />
+  <circle cx="468" cy="444" r="17" fill="#A30F2D" />
+  <circle cx="472" cy="440" r="8" fill="#D92745" />
+
+  <!-- Warm glowing diyas left and right -->
+  <circle cx="155" cy="420" r="70" fill="url(#diyaHalo)" />
+  <path d="M122 442 C128 468 182 468 188 442 Z" fill="#A30F2D" />
+  <ellipse cx="155" cy="425" rx="9" ry="18" fill="#D92745" />
+  <ellipse cx="155" cy="429" rx="4.5" ry="9" fill="#FFF7F7" />
+
+  <circle cx="645" cy="420" r="70" fill="url(#diyaHalo)" />
+  <path d="M612 442 C618 468 672 468 678 442 Z" fill="#A30F2D" />
+  <ellipse cx="645" cy="425" rx="9" ry="18" fill="#D92745" />
+  <ellipse cx="645" cy="429" rx="4.5" ry="9" fill="#FFF7F7" />
+
+  <!-- Scattered crimson petals -->
+  <ellipse cx="255" cy="518" rx="14" ry="7" transform="rotate(-15 255 518)" fill="#D92745" opacity="0.8" />
+  <ellipse cx="535" cy="518" rx="14" ry="7" transform="rotate(18 535 518)" fill="#A30F2D" opacity="0.85" />
+</svg>

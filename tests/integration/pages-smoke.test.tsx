@@ -4,7 +4,7 @@ import NotFound from "@/app/not-found";
 import HomePage from "@/app/page";
 
 describe("Single-page homepage compliance & 404 recovery", () => {
-  it("renders HomePage with mandated copy, zero removed status banners, and zero prohibited claims", () => {
+  it("renders HomePage with mandated copy, Hinglish romance lines, 6 local gallery cards, and zero removed banners", () => {
     const { container } = render(<HomePage />);
 
     const h1s = screen.getAllByRole("heading", { level: 1 });
@@ -16,7 +16,11 @@ describe("Single-page homepage compliance & 404 recovery", () => {
         /A thoughtfully curated destination for romance, connection and meaningful experiences\./i,
       ),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Editorial Showcase/i)).toBeInTheDocument();
+    expect(screen.getByText(/Editorial Showcase ❤️✨/i)).toBeInTheDocument();
+    expect(screen.getByText(/Dil se dil tak/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Barish, Chai & Unkahe Alfaaz ☕❤️/i),
+    ).toBeInTheDocument();
 
     expect(
       screen.queryByText(/Preview Status Disclosure/i),
@@ -28,6 +32,13 @@ describe("Single-page homepage compliance & 404 recovery", () => {
     expect(container.innerHTML).not.toMatch(
       /₹149|₹199|₹1,999|40\+ video|drive\.google\.com|fbevents|180core/i,
     );
+
+    const imgs = Array.from(container.querySelectorAll("img"));
+    expect(imgs.length).toBeGreaterThanOrEqual(8);
+    for (const img of imgs) {
+      const src = decodeURIComponent(img.getAttribute("src") ?? "");
+      expect(src).toMatch(/^(\/_next\/image\?url=)?\/images\/editorial\//);
+    }
 
     const anchors = Array.from(container.querySelectorAll("a"));
     for (const anchor of anchors) {
