@@ -5,48 +5,48 @@ import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-blush)] text-[var(--color-ink-primary)]">
+    <footer className="crimson-surface-scope border-t-4 border-[#d92745] bg-[#4a0716] bg-gradient-to-b from-[#5e091a] to-[#350511] text-[var(--color-ink-inverse)]">
       <Container className="py-12 sm:py-14">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-4 lg:col-span-6">
+          <div className="min-w-0 space-y-4 lg:col-span-6">
             <Link
               href="/"
-              className="inline-flex min-h-[44px] items-center text-[var(--color-ink-primary)]"
+              className="inline-flex min-h-[44px] items-center text-[var(--color-ink-inverse)]"
             >
-              <BrandLogo />
+              <BrandLogo inverse />
             </Link>
-            <p className="max-w-[48ch] text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+            <p className="max-w-[48ch] text-sm leading-relaxed text-[var(--color-ink-rose-light)]">
               {siteConfig.description}
             </p>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="space-y-2 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-4 text-xs text-[var(--color-ink-secondary)]">
+          <div className="min-w-0 lg:col-span-6">
+            <div className="space-y-2 rounded-[var(--radius-xl)] border border-white/20 bg-[#350511] p-5 text-xs text-[var(--color-ink-rose-light)] shadow-[var(--shadow-card)]">
               <p>
-                <span className="font-semibold text-[var(--color-ink-primary)]">
+                <span className="font-semibold text-white">
                   Platform Status:
                 </span>{" "}
                 {siteConfig.previewStatusLabel}
               </p>
               <p>
-                <span className="font-semibold text-[var(--color-ink-primary)]">
+                <span className="font-semibold text-white">
                   Legal Entity:
                 </span>{" "}
                 {siteConfig.legalEntityName ??
                   "Pending legal entity confirmation (Preview Only)"}
               </p>
               <p>
-                <span className="font-semibold text-[var(--color-ink-primary)]">
+                <span className="font-semibold text-white">
                   Preview Scope:
                 </span>{" "}
-                Single-page editorial preview only. No accounts, payment
-                checkout, or public video playback are active.
+                Single-page editorial showcase only. No accounts, payment
+                checkout, or video playback are active.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-[var(--color-border-subtle)] pt-6 text-xs text-[var(--color-ink-secondary)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/20 pt-6 text-xs text-[var(--color-ink-rose-light)] sm:flex-row sm:items-center sm:justify-between">
           <p>
             {siteConfig.brandName} ({siteConfig.brandNotice}) • Operated from{" "}
             {siteConfig.operatorLocation}.

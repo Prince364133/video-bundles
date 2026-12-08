@@ -16,10 +16,13 @@ describe("Single-page homepage compliance & 404 recovery", () => {
         /A thoughtfully curated destination for romance, connection and meaningful experiences\./i,
       ),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Editorial Showcase ❤️✨/i)).toBeInTheDocument();
+    expect(screen.getByText(/Editorial Showcase • Live Hinglish Moods/i)).toBeInTheDocument();
     expect(screen.getByText(/Dil se dil tak/i)).toBeInTheDocument();
     expect(
       screen.getByText(/Barish, Chai & Unkahe Alfaaz ☕❤️/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Pause live showcase rotation/i }),
     ).toBeInTheDocument();
 
     expect(

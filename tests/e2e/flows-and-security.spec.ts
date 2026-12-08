@@ -35,6 +35,16 @@ test.describe("Single-page homepage preview safety, removed routes & SEO", () =>
       page.getByText(/Platform Preview — Under Legal, Rights & Provider Review/i),
     ).toHaveCount(0);
     await expect(page.locator("header")).not.toContainText(/Under Review/i);
+
+    // Test interactive live Hero showcase mood switcher & Pause button
+    await page.getByRole("button", { name: /Barish & Chai/i }).click();
+    await expect(page.getByText(/Monsoon Veranda Edition/i)).toBeVisible();
+    await page
+      .getByRole("button", { name: /Pause live showcase rotation/i })
+      .click();
+    await expect(
+      page.getByRole("button", { name: /Resume live showcase rotation/i }),
+    ).toBeVisible();
   });
 
   test("confirms all removed sub-pages return 404 and disabled commerce endpoints return 503", async ({

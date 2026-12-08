@@ -30,7 +30,7 @@ export function CatalogueCard({
   const category = getStoryCategoryById(item.categoryId);
 
   return (
-    <article className="editorial-card flex h-full flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] shadow-[var(--shadow-card)]">
+    <article className="editorial-card editorial-card-live group flex h-full flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] border-t-4 border-t-[var(--color-brand-secondary)] bg-[var(--color-surface-card)] shadow-[var(--shadow-card)]">
       <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-blush)]">
         <Image
           src={item.placeholderImageSrc}
@@ -38,10 +38,10 @@ export function CatalogueCard({
           width={800}
           height={600}
           sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.06]"
         />
-        <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[var(--radius-sm)] bg-[var(--color-ink-primary)]/85 px-2.5 py-1 font-mono text-[11px] font-semibold text-white">
-          <Lock aria-hidden="true" className="h-3 w-3" />
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[var(--radius-sm)] bg-[#251d20] px-2.5 py-1 font-mono text-[11px] font-semibold text-white">
+          <Lock aria-hidden="true" className="h-3 w-3 text-[#ffd1da]" />
           Placeholder Preview
         </span>
       </div>
@@ -59,7 +59,7 @@ export function CatalogueCard({
             {category?.name ?? item.categoryId}
           </p>
 
-          <Heading className="font-serif text-xl font-semibold leading-snug text-[var(--color-ink-primary)]">
+          <Heading className="font-serif text-xl font-semibold leading-snug text-[var(--color-ink-primary)] transition-colors group-hover:text-[var(--color-brand-primary)]">
             {item.publicTitle}
           </Heading>
 
@@ -77,7 +77,7 @@ export function CatalogueCard({
             <span>{item.language}</span>
           </div>
 
-          <p className="rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-blush)] px-3 py-2 text-center text-xs font-medium text-[var(--color-brand-primary)]">
+          <p className="rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-blush)] px-3 py-2 text-center text-xs font-medium text-[var(--color-brand-primary)] transition-colors group-hover:border-[var(--color-brand-secondary)] group-hover:bg-[var(--color-surface-brand-tint)]">
             Playback &amp; Purchasing Disabled (Preview Only)
           </p>
         </div>

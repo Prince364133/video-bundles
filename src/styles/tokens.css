@@ -24,6 +24,9 @@
   --color-ink-inverse: #ffffff;          /* White text on Crimson/Wine fills */
   --color-ink-inverse-blush: #fff7f7;    /* Blush White text on Crimson/Wine surfaces */
   --color-ink-rose-light: #ffe4e8;       /* Soft rose accent ink on Deep Wine */
+  --color-hero-deep: #350511;            /* Velvet Deep Crimson hero canvas */
+  --color-hero-velvet: #5e091a;          /* Mid Velvet Crimson stage */
+  --color-hero-coral: #ffd1da;           /* Luminous Rose-Coral display highlight */
 
   --color-border-subtle: #f0dce0;        /* Soft blush-rose hairline divider */
   --color-border-control: #8c7d82;       /* Interactive control border (3.71:1+ WCAG 1.4.11) */

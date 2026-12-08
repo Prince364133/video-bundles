@@ -8,7 +8,7 @@ import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
 import { Button, ButtonLink } from "@/components/ui/Button";
 
-describe("UI primitives and stripped menu-free shell", () => {
+describe("UI primitives and vibrant crimson shell", () => {
   it("renders Button and ButtonLink with correct defaults", () => {
     render(
       <div>
@@ -31,17 +31,17 @@ describe("UI primitives and stripped menu-free shell", () => {
   it("renders Badge and Alert live region roles cleanly", () => {
     render(
       <div>
-        <Badge tone="warning">Under Review</Badge>
-        <Alert tone="info" title="Preview notice">
+        <Badge tone="warning">Preview Only</Badge>
+        <Alert tone="info" title="Notice">
           Commerce remains disabled.
         </Alert>
-        <Alert tone="error" title="Notice">
+        <Alert tone="error" title="Warning">
           Restricted action.
         </Alert>
       </div>,
     );
 
-    expect(screen.getByText("Under Review")).toBeInTheDocument();
+    expect(screen.getByText("Preview Only")).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(
       "Commerce remains disabled.",
     );
@@ -66,7 +66,7 @@ describe("UI primitives and stripped menu-free shell", () => {
     }
   });
 
-  it("renders SkipToContent, menu-free Header, and link-free Footer without drawer or sub-page links", () => {
+  it("renders SkipToContent, Header (with live crimson marquee & no drawer/sub-pages), and Footer", () => {
     const { container } = render(
       <div>
         <SkipToContent />
@@ -90,7 +90,7 @@ describe("UI primitives and stripped menu-free shell", () => {
 
     for (const link of Array.from(container.querySelectorAll("a"))) {
       const href = link.getAttribute("href") ?? "";
-      expect(["#main-content", "/"]).toContain(href);
+      expect(["#main-content", "/", "/#preview-catalogue", "#preview-catalogue"]).toContain(href);
     }
 
     expect(screen.queryByText(/₹149|₹199/i)).not.toBeInTheDocument();

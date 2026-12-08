@@ -171,6 +171,183 @@
 }
 
 /* ==========================================================================
+   Living Crimson Motion System (GPU-composited only: zero CLS = 0)
+   ========================================================================== */
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-2%, 4%, 0) scale(0.98);
+    opacity: 0.65;
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes ken-burns-soft {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1%, -1%, 0);
+  }
+}
+
+@keyframes cta-sheen {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-18deg);
+  }
+  35%,
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pulse-halo {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.marquee-wrapper:hover .animate-marquee-track,
+.animate-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.animate-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-aurora-slow {
+  will-change: transform, opacity;
+  animation: aurora-drift 10s ease-in-out infinite alternate;
+}
+
+.animate-float-gentle {
+  will-change: transform;
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+.animate-ken-burns {
+  will-change: transform;
+  animation: ken-burns-soft 9s ease-in-out infinite alternate;
+}
+
+.animate-ken-burns[data-paused="true"],
+.animate-float-gentle[data-paused="true"],
+.animate-aurora-slow[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.animate-fade-slide {
+  animation: fade-slide-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.crimson-pulse-beacon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crimson-pulse-beacon::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  background-color: var(--color-brand-secondary);
+  animation: pulse-halo 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.crimson-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.crimson-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.26),
+    transparent
+  );
+  pointer-events: none;
+  animation: cta-sheen 4.4s ease-in-out infinite;
+}
+
+.crimson-surface-scope {
+  --color-focus-ring: #ffffff;
+}
+
+.editorial-card-live {
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+@media (hover: hover) {
+  .editorial-card-live:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: var(--color-brand-secondary);
+    box-shadow: 0 16px 36px rgb(163 15 45 / 0.16);
+  }
+}
+
+/* ==========================================================================
    Motion & Forced Colors Accessibility
    ========================================================================== */
 
