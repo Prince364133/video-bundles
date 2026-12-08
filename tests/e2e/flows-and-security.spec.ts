@@ -28,6 +28,13 @@ test.describe("Single-page homepage preview safety, removed routes & SEO", () =>
         name: /^(Catalogue|About|Help Centre|Contact|Legal Notices|Admin Review)$/i,
       }),
     ).toHaveCount(0);
+
+    // Ensure removed header/hero review banners are not rendered
+    await expect(page.getByText(/Preview Status Disclosure/i)).toHaveCount(0);
+    await expect(
+      page.getByText(/Platform Preview — Under Legal, Rights & Provider Review/i),
+    ).toHaveCount(0);
+    await expect(page.locator("header")).not.toContainText(/Under Review/i);
   });
 
   test("confirms all removed sub-pages return 404 and disabled commerce endpoints return 503", async ({

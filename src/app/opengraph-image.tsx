@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 
 export const alt =
-  "Crimson Romance — Stories that bring people closer (Platform Preview Under Review)";
+  "Crimson Romance — Stories that bring people closer";
 export const size = {
   width: 1200,
   height: 630,
@@ -59,7 +59,7 @@ export default function OpenGraphImage() {
               fontFamily: "system-ui, sans-serif",
             }}
           >
-            PLATFORM PREVIEW • UNDER REVIEW
+            EDITORIAL SHOWCASE
           </div>
         </div>
 

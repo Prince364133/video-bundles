@@ -15,8 +15,8 @@
 | Clean production build | `npm run build` (`next build`) | **PASS** (`0` errors, `0` warnings) | Clean `.next` build: `7` static outputs + `3` disabled commerce stubs |
 | TypeScript static check | `npm run type-check` (`tsc --noEmit`) | **PASS** (`0` errors) | Verified against fresh `.next/types` |
 | ESLint check | `npm run lint` (`eslint .`) | **PASS** (`0` errors, `0` warnings) | Strict React & Next rules |
-| Unit & integration tests | `npm run test` (`vitest run`) | **PASS** (`4` files, `15` tests passed in `8.31s`) | Governance helpers, SEO, shell, and homepage compliance |
-| Playwright E2E suite | `npm run test:e2e -- --reporter=list` | **PASS** (`6` passed in `26.4s`) | Responsive (`320`–`1920`), `@axe-core`, removed-route `404`, `503` locks, Web Vitals |
+| Unit & integration tests | `npm run test` (`vitest run`) | **PASS** (`4` files, `15` tests passed in `9.33s`) | Governance helpers, SEO, shell, and homepage compliance |
+| Playwright E2E suite | `npm run test:e2e -- --reporter=list` | **PASS** (`6` passed in `24.9s`) | Responsive (`320`–`1920`), `@axe-core`, removed-route `404`, `503` locks, Web Vitals |
 
 ---
 
@@ -58,7 +58,7 @@
 - `/robots.txt`: `200 OK` (`Allow: /`, `Disallow: /api/`).
 - `/opengraph-image`: `200 OK` (`image/png`).
 - `/missing-preview-route`: Custom `404` recovery back to `/`.
-- **Measured Chromium Web Vitals on `/`:** `TTFB = 19ms`, `FCP = 308ms`, `LCP = 320ms`, `CLS = 0`.
+- **Measured Chromium Web Vitals on `/`:** `TTFB = 8ms`, `FCP = 216ms`, `LCP = 216ms`, `CLS = 0`.
 
 ---
 

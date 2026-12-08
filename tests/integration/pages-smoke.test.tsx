@@ -4,7 +4,7 @@ import NotFound from "@/app/not-found";
 import HomePage from "@/app/page";
 
 describe("Single-page homepage compliance & 404 recovery", () => {
-  it("renders HomePage with mandated copy, zero prohibited claims, and zero deleted sub-page links", () => {
+  it("renders HomePage with mandated copy, zero removed status banners, and zero prohibited claims", () => {
     const { container } = render(<HomePage />);
 
     const h1s = screen.getAllByRole("heading", { level: 1 });
@@ -16,9 +16,14 @@ describe("Single-page homepage compliance & 404 recovery", () => {
         /A thoughtfully curated destination for romance, connection and meaningful experiences\./i,
       ),
     ).toBeInTheDocument();
+    expect(screen.getByText(/Editorial Showcase/i)).toBeInTheDocument();
+
     expect(
-      screen.getByText(/Non-Transactional Preview • Under Review/i),
-    ).toBeInTheDocument();
+      screen.queryByText(/Preview Status Disclosure/i),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Commerce & public playback disabled/i),
+    ).not.toBeInTheDocument();
 
     expect(container.innerHTML).not.toMatch(
       /₹149|₹199|₹1,999|40\+ video|drive\.google\.com|fbevents|180core/i,

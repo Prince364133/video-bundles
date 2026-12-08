@@ -14,7 +14,6 @@ import { initialCatalogueRecords } from "@/data/catalogue";
 import { helpFaqs } from "@/data/faqs";
 import { Container } from "@/components/layout/Container";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
-import { Alert } from "@/components/ui/Alert";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
@@ -74,7 +73,7 @@ export default function HomePage() {
         <Container className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-6 lg:col-span-6">
             <Badge tone="brand" icon={<Sparkles className="h-3.5 w-3.5" />}>
-              Non-Transactional Preview • Under Review
+              Editorial Showcase
             </Badge>
 
             <h1 className="max-w-[16ch] font-serif text-[length:var(--text-display)] font-semibold leading-[var(--leading-display)] tracking-tight text-[var(--color-ink-primary)]">
@@ -84,16 +83,6 @@ export default function HomePage() {
             <p className="max-w-[48ch] text-[length:var(--text-lead)] leading-relaxed text-[var(--color-ink-secondary)]">
               {siteConfig.description}
             </p>
-
-            <Alert
-              tone="warning"
-              title="Preview Status Disclosure"
-              className="max-w-[54ch]"
-            >
-              This platform preview is currently under legal, licensing,
-              payment, and hosting-provider review. No commercial catalogue is
-              available for purchase or streaming.
-            </Alert>
 
             <div className="flex flex-wrap gap-3 pt-1">
               <ButtonLink href="#preview-catalogue" size="lg">

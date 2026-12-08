@@ -16,7 +16,7 @@ export const siteConfig = {
   tagline: "Stories that bring people closer.",
   description:
     "A thoughtfully curated destination for romance, connection and meaningful experiences.",
-  previewStatusLabel: "Platform Preview — Under Legal, Rights & Provider Review",
+  previewStatusLabel: "Non-Transactional Editorial Preview",
   siteUrl: rawSiteUrl.replace(/\/+$/, ""),
   locale: "en_IN",
   language: "en-IN",

@@ -77,7 +77,7 @@ export function BrandLogo({
               : "text-[var(--color-brand-primary)]",
           )}
         >
-          Preview • Under Review
+          Editorial Edition
         </span>
       </span>
     </span>
