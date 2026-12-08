@@ -1,39 +1,36 @@
 import { describe, expect, it } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
-import { libraryCatalog } from "@/data/books";
-import { offerTiers } from "@/data/packages";
+import { siteConfig } from "@/config/site";
 import {
   buildBreadcrumbSchema,
-  buildConditionalProductOfferSchema,
   buildOrganizationSchema,
   buildPageMetadata,
   serializeJsonLd,
 } from "@/lib/seo";
-import type { BookRecord, OfferTier } from "@/types/library";
 
-describe("Phase 3 SEO metadata, JSON-LD safety, sitemap & robots", () => {
+describe("SEO metadata, JSON-LD safety, sitemap & robots", () => {
   it("builds route metadata with canonical path and index directives", () => {
     const publicMeta = buildPageMetadata({
-      title: "Browse Library",
-      description: "Explore curated titles cleanly.",
-      path: "/library",
+      title: "Catalogue Shell",
+      description: "Explore safe placeholder preview records.",
+      path: "/catalogue",
     });
 
-    expect(publicMeta.title).toBe("Browse Library");
-    expect(publicMeta.alternates?.canonical).toBe("/library");
+    expect(publicMeta.title).toBe("Catalogue Shell");
+    expect(publicMeta.alternates?.canonical).toBe("/catalogue");
     expect(publicMeta.robots).toEqual({ index: true, follow: true });
 
     const privateMeta = buildPageMetadata({
-      title: "Success",
-      description: "Private delivery",
-      path: "/checkout/success",
+      title: "Admin Governance",
+      description: "Restricted",
+      path: "/admin",
       noIndex: true,
     });
     expect(privateMeta.robots).toEqual({ index: false, follow: false });
   });
 
-  it("escapes < characters in serializeJsonLd to prevent script tag breakout", () => {
+  it("escapes < characters in serializeJsonLd to prevent script breakout", () => {
     const raw = serializeJsonLd({
       headline: "</script><script>alert(1)</script>",
     });
@@ -42,54 +39,24 @@ describe("Phase 3 SEO metadata, JSON-LD safety, sitemap & robots", () => {
     expect(raw).toContain("\\u003c/script>");
   });
 
-  it("omits Organization contactPoint when supportEmail is null and gates Product/Offer JSON-LD", () => {
+  it("omits Organization contactPoint when supportEmail is null and locks commerce off", () => {
     const org = buildOrganizationSchema();
     expect(org.contactPoint).toBeUndefined();
-
-    const confirmedTier: OfferTier = offerTiers[0];
-    const provisionalTier: OfferTier = {
-      ...confirmedTier,
-      status: "provisional",
-    };
-    expect(
-      buildConditionalProductOfferSchema(libraryCatalog, provisionalTier, {
-        checkoutFlagEnabled: true,
-        hasPaymentCredentials: true,
-        hasDeliveryUrl: true,
-      }),
-    ).toBeNull();
-
-    const clearedBook: BookRecord = {
-      ...libraryCatalog[8],
-      status: "approved",
-      bundleAllowed: true,
-      territories: ["US", "IN"],
-    };
-
-    const schema = buildConditionalProductOfferSchema(
-      [clearedBook],
-      confirmedTier,
-      {
-        checkoutFlagEnabled: true,
-        hasPaymentCredentials: true,
-        hasDeliveryUrl: true,
-      },
-    );
-    expect(schema).not.toBeNull();
-    expect(schema?.["@type"]).toBe("Product");
+    expect(siteConfig.commerceEnabled).toBe(false);
+    expect(siteConfig.explicitPublishingEnabled).toBe(false);
   });
 
-  it("builds valid BreadcrumbList JSON-LD and excludes /checkout and /api from sitemap/robots", () => {
+  it("includes public preview routes in sitemap and blocks /api/, /admin/, /checkout/ in robots", () => {
     const crumbs = buildBreadcrumbSchema([
       { label: "Home", href: "/" },
-      { label: "Library Catalog" },
+      { label: "Catalogue Shell" },
     ]);
     expect(crumbs["@type"]).toBe("BreadcrumbList");
-    expect(Array.isArray(crumbs.itemListElement)).toBe(true);
 
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls.some((u) => u.endsWith("/library"))).toBe(true);
-    expect(urls.some((u) => u.includes("/bundle"))).toBe(false);
+    expect(urls.some((u) => u.endsWith("/catalogue"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/legal-notices"))).toBe(true);
+    expect(urls.some((u) => u.includes("/admin"))).toBe(false);
     expect(urls.some((u) => u.includes("/checkout"))).toBe(false);
     expect(urls.some((u) => u.includes("/api"))).toBe(false);
 
@@ -98,7 +65,7 @@ describe("Phase 3 SEO metadata, JSON-LD safety, sitemap & robots", () => {
       ? robotsRules.rules[0]
       : robotsRules.rules;
     expect(rule.disallow).toContain("/api/");
-    expect(rule.disallow).not.toContain("/checkout/");
+    expect(rule.disallow).toContain("/admin/");
+    expect(rule.disallow).toContain("/checkout/");
   });
 });
-

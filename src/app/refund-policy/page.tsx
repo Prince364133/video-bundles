@@ -3,48 +3,40 @@ import { LegalDocumentShell } from "@/components/legal/LegalDocumentShell";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Refund & Cancellation Policy (Draft)",
+  title: "Refund Policy (Legal Review Placeholder)",
   description:
-    "Pre-launch draft Refund Policy for digital ebook bundles covering corrupted files, duplicate charges, and pending buyer refund window.",
+    "Pre-approval Refund Policy placeholder confirming all commerce is currently disabled pending written legal and payment compliance clearance.",
   path: "/refund-policy",
 });
 
 export default function RefundPolicyPage() {
   return (
     <LegalDocumentShell
-      title="Refund & Cancellation Policy (Draft)"
+      title="Refund & Cancellation Policy (Placeholder for Legal Review)"
       breadcrumbLabel="Refund Policy (Draft)"
       path="/refund-policy"
-      lastUpdatedLabel="2026-12-07"
-      summary="Transparent pre-launch draft covering instant digital download eligibility, technical file replacement support, and processor refund alignment."
+      lastUpdatedLabel="2026-12-08"
+      summary="Placeholder refund policy awaiting legal counsel and payment-processor compliance alignment; no purchases are currently accepted."
       missingOwnerInputs={[
-        "[MISSING_OWNER_INPUT: Final buyer satisfaction refund window (for example, 7-day vs 14-day window vs non-refundable after download unlock aligned with 180 Pay rules)]",
+        "[MISSING_OWNER_INPUT: Counsel & payment-provider aligned cancellation/refund window]",
+        "[MISSING_OWNER_INPUT: Billing support email and SLA hours]",
       ]}
       sections={[
         {
-          id: "digital-nature",
-          heading: "1. Instant Digital Products & Pre-Launch Status",
+          id: "no-active-commerce",
+          heading: "1. No Active Transactions",
           paragraphs: [
-            "No live digital orders are accepted while checkout remains disabled during pre-launch review.",
-            "Once live sales begin, digital ebook packs and workbooks are delivered electronically rather than shipped physically.",
+            "All checkout and payment integrations are disabled on this platform preview. No charges, memberships, or digital orders are accepted.",
           ],
         },
         {
-          id: "technical-and-duplicate",
-          heading: "2. Always-Covered Scenarios",
+          id: "planned-refund-principles",
+          heading: "2. Planned Future Principles (Subject to Review)",
           paragraphs: [
-            "Accidental duplicate charges, failed delivery link access after confirmed payment, or unreadable/corrupted EPUB or PDF files will always be resolved via clean file replacement or full refund once verified.",
-          ],
-        },
-        {
-          id: "window-pending",
-          heading: "3. General Refund Window (Pending Owner Sign-Off)",
-          paragraphs: [
-            "The final voluntary refund window for completed digital downloads is marked pending final owner policy selection and payment processor alignment prior to live checkout activation.",
+            "Should a compliant, cleared catalogue launch in the future after written payment-provider approval, clear pre-checkout pricing, access durations, and duplicate-charge or defective-access remedies will be published here prior to checkout activation.",
           ],
         },
       ]}
     />
   );
 }
-

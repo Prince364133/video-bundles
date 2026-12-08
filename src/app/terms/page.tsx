@@ -3,50 +3,50 @@ import { LegalDocumentShell } from "@/components/legal/LegalDocumentShell";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Terms of Service (Draft)",
+  title: "Terms of Use (Legal Review Placeholder)",
   description:
-    "Pre-launch draft Terms of Service for The Better You Library detailing personal digital license scope and pending owner legal disclosures.",
+    "Pre-approval Terms of Use placeholder outlining non-transactional preview scope and pending legal review.",
   path: "/terms",
 });
 
 export default function TermsPage() {
   return (
     <LegalDocumentShell
-      title="Terms of Service (Draft)"
-      breadcrumbLabel="Terms of Service (Draft)"
+      title="Terms of Use (Placeholder for Legal Review)"
+      breadcrumbLabel="Terms of Use (Draft)"
       path="/terms"
-      lastUpdatedLabel="2026-12-07"
-      summary="Pre-launch draft outlining permitted personal reading use, digital bundle access boundaries, and governing law placeholders."
+      lastUpdatedLabel="2026-12-08"
+      summary="Draft Terms placeholder submitted for legal review governing access to this non-transactional platform preview."
       missingOwnerInputs={[
-        "[MISSING_OWNER_INPUT: Confirmed domain URL and GST/business registration number if applicable]",
-        "[MISSING_OWNER_INPUT: Governing jurisdiction clause confirmation prior to US commercial launch]",
+        "[MISSING_OWNER_INPUT: Confirmed operator legal entity name, registration number, and registered address]",
+        "[MISSING_OWNER_INPUT: Counsel-reviewed governing law, dispute resolution, and age-assurance clauses]",
+        "[MISSING_OWNER_INPUT: Confirmed acceptable-use and territory restriction terms]",
       ]}
       sections={[
         {
-          id: "scope",
-          heading: "1. Storefront Scope & Pre-Launch Notice",
+          id: "preview-only-status",
+          heading: "1. Non-Transactional Preview Scope",
           paragraphs: [
-            "The Better You Library operates as an online storefront showcasing a curated personal-growth reading collection in EPUB and PDF formats alongside original reading guides and workbooks.",
-            "Until full copyright clearances and payment verification are completed, this website operates as a pre-launch preview with checkout disabled.",
+            "This website operates strictly as a non-transactional preview while legal classification, commercial distribution rights, performer consent documentation, and written hosting and payment-provider approvals remain pending.",
+            "Nothing on this preview constitutes a binding commercial offer, live subscription, or guarantee of future content availability.",
           ],
         },
         {
-          id: "personal-license",
-          heading: "2. Personal Reading License (Once Purchased)",
+          id: "prohibited-conduct",
+          heading: "2. Acceptable Use & Content Restrictions",
           paragraphs: [
-            "Completed digital purchases grant an individual, non-transferable, personal reading license for your own e-readers, phones, tablets, and desktop computers.",
-            "Reselling, redistributing, uploading files to public file-sharing mirrors, or repackaging cleared ebooks or original brand workbooks as competing commercial bundles is strictly prohibited.",
+            "Automated scraping, unauthorized redistribution of editorial text or artwork, and attempts to probe administrative endpoints are strictly prohibited.",
+            "Non-consensual, unlawful, or unverified material is strictly barred from the platform catalogue.",
           ],
         },
         {
-          id: "payment-processing",
-          heading: "3. Payment Processing & Pricing",
+          id: "future-commercial-terms",
+          heading: "3. Future Commercial Access (Disabled)",
           paragraphs: [
-            "Bundle packages (₹499 for 15 Books, ₹999 for 14 Books, and ₹1,499 for all 29 Books in English & Hindi) remain pre-launch provisional offers until final clearance. Once live, payments process via our integrated payment provider (180 Pay).",
+            "No checkout, payment gateway, or media delivery is enabled. Commercial terms will only be drafted and published if qualified legal counsel and relevant providers approve operations in writing.",
           ],
         },
       ]}
     />
   );
 }
-

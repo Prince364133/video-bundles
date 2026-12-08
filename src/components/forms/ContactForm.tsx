@@ -37,7 +37,7 @@ interface SubmissionOutcome {
 }
 
 export function ContactForm({
-  defaultReason = "launch-updates",
+  defaultReason = "general",
   pageSource = "/contact",
   supportEmail = siteConfig.supportEmail,
 }: ContactFormProps) {
@@ -142,7 +142,6 @@ export function ContactForm({
     });
     const fullCopyText = `To: ${supportEmail ?? "[Pending owner support email]"}\nSubject: ${draftSubject}\n\n${draftBody}`;
 
-    // Trigger Gmail Compose synchronously inside the user submit gesture so browsers do not suppress the popup.
     let gmailUrl = "";
     let mailtoUrl = "";
     let popupBlocked = false;
@@ -204,7 +203,7 @@ export function ContactForm({
       setOutcome(null);
       setFormNotice(
         crmStatusMessage ??
-          "Your inquiry text was validated cleanly. Gmail auto-open activates once the owner confirms NEXT_PUBLIC_SUPPORT_EMAIL.",
+          "Your inquiry text was validated cleanly. Gmail auto-open activates once the operator confirms NEXT_PUBLIC_SUPPORT_EMAIL.",
       );
       return;
     }
@@ -225,11 +224,12 @@ export function ContactForm({
       {!hasSupportEmail ? (
         <Alert
           tone="warning"
-          title="Developer / Pre-Launch Notice ([MISSING_OWNER_INPUT])"
+          title="Pre-Launch Configuration Notice ([MISSING_OWNER_INPUT])"
         >
           Customer support email (<code>NEXT_PUBLIC_SUPPORT_EMAIL</code>) is
-          currently unset. Never guess a support inbox—once configured, submitting
-          will automatically launch a prefilled Gmail Web Compose draft.
+          currently unset. Once configured, submitting opens a prefilled Gmail
+          Web Compose draft directly. For removal requests, use{" "}
+          <code>/legal-notices</code>.
         </Alert>
       ) : null}
 
@@ -287,8 +287,8 @@ export function ContactForm({
             type="tel"
             inputMode="tel"
             label="Phone Number (Optional)"
-            hint="Optional — include if requesting phone-assisted CRM lead follow-up."
-            placeholder="+1 555 234 5678"
+            hint="Optional — include only if requesting phone follow-up."
+            placeholder="+91 98765 43210"
             autoComplete="tel"
             enterKeyHint="next"
             value={values.phone}
@@ -300,7 +300,7 @@ export function ContactForm({
           <Select
             id="contact-reason"
             name="subjectReason"
-            label="Inquiry Reason"
+            label="Enquiry Topic"
             required
             value={values.subjectReason}
             error={errors.subjectReason}
@@ -320,8 +320,8 @@ export function ContactForm({
           id="contact-message"
           name="message"
           label="Your Message"
-          hint="Minimum 10 characters. Do not include credit card or password details."
-          placeholder="Tell us which reading format, launch update, or author licensing topic you need help with…"
+          hint="Minimum 10 characters. Never send identity scans, passwords, or payment details."
+          placeholder="Tell us how our editorial, licensing, or compliance team can assist…"
           required
           value={values.message}
           error={errors.message}
@@ -329,7 +329,7 @@ export function ContactForm({
           onBlur={() => handleBlur("message")}
         />
 
-        <label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)]/70 p-3.5 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+        <label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-blush)]/70 p-3.5 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
           <input
             type="checkbox"
             checked={syncToCrm}
@@ -337,9 +337,9 @@ export function ContactForm({
             className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-brand-primary)]"
           />
           <span>
-            Also log this inquiry to our 180 Traffic Director support desk so
-            our team can follow up cleanly (in addition to preparing your Gmail
-            draft).
+            Also log this enquiry to our {siteConfig.leadCaptureProviderName}{" "}
+            support desk so our team can track follow-up (in addition to
+            preparing your email draft).
           </span>
         </label>
 
@@ -361,7 +361,7 @@ export function ContactForm({
             </span>
           </Button>
           <p className="text-center text-xs leading-relaxed text-[var(--color-ink-secondary)]">
-            Submitting opens a prefilled draft inside Gmail—you must click{" "}
+            Submitting prepares a draft for review—when Gmail opens, press{" "}
             <strong>Send</strong> inside Gmail to deliver your email.
           </p>
         </div>
@@ -390,7 +390,7 @@ export function ContactForm({
       {outcome ? (
         <section
           aria-label="Gmail compose confirmation and fallback options"
-          className="space-y-4 rounded-[var(--radius-xl)] border border-[var(--color-border-control)]/40 bg-[var(--color-surface-card)] p-6 shadow-[var(--shadow-card)]"
+          className="space-y-4 rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-6 shadow-[var(--shadow-card)]"
         >
           <Alert
             tone={outcome.popupBlocked ? "warning" : "success"}
@@ -403,8 +403,7 @@ export function ContactForm({
             {outcome.popupBlocked ? (
               <p>
                 Your browser prevented automatically opening a new tab. Use any
-                direct link below to send or copy your message without losing a
-                single word.
+                direct link below to send or copy your message.
               </p>
             ) : (
               <p>
@@ -441,7 +440,7 @@ export function ContactForm({
 
             <a
               href={outcome.mailtoUrl}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border-control)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-medium text-[var(--color-ink-primary)] hover:bg-[var(--color-bg-subtle)]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border-control)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-medium text-[var(--color-ink-primary)] hover:bg-[var(--color-bg-blush)]"
             >
               <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />
               <span>Open Default Email App</span>

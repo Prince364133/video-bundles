@@ -13,15 +13,15 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact & Author Licensing",
+  title: "Contact & Enquiries",
   description:
-    "Reach out about ebook formats, independent author revenue-share licensing, or copyright inquiries via prefilled Gmail compose.",
+    "Contact Crimson Romance for preview enquiries, creator rights licensing questions, or privacy requests via Gmail Compose and fallback options.",
   path: "/contact",
 });
 
 const breadcrumbItems = [
   { label: "Home", href: "/" },
-  { label: "Contact & Licensing" },
+  { label: "Contact" },
 ] as const;
 
 export default function ContactPage() {
@@ -33,34 +33,35 @@ export default function ContactPage() {
         <Breadcrumbs items={breadcrumbItems} />
 
         <header className="max-w-[66ch] space-y-4">
-          <Badge tone="brand">Reader Support &amp; Author Desk</Badge>
+          <Badge tone="brand">Support &amp; Compliance Desk</Badge>
           <h1 className="font-serif text-[length:var(--text-h1)] font-semibold leading-[var(--leading-heading)]">
-            Contact, Launch Updates &amp; Author Licensing
+            Contact &amp; Platform Enquiries
           </h1>
           <p className="text-[length:var(--text-lead)] leading-relaxed text-[var(--color-ink-secondary)]">
-            Ask about EPUB or Kindle transfers, request pre-launch notification,
-            submit copyright questions, or propose independent author licensing.
+            Reach out about editorial partnerships, rights licensing questions,
+            privacy requests, or preview accessibility. For formal takedown
+            requests, visit Legal Notices.
           </p>
         </header>
 
         <div className="grid items-start gap-8 lg:grid-cols-12">
           <div className="min-w-0 space-y-6 lg:col-span-5">
-            <div className="-mx-4 overflow-hidden bg-[#0F172A] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
+            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-blush)] shadow-[var(--shadow-card)]">
               <Image
-                src="/images/showcase/your-next-level-quote.png"
-                alt="Your Next Level Is Just One Book Away — Build Wealth, Master Habits, Command Success with 33+ Bestsellers at ₹199"
-                width={1024}
-                height={1024}
+                src="/images/editorial/editorial-letters-journal.svg"
+                alt="Editorial linen journal, wax-sealed stationery, and single crimson rose"
+                width={800}
+                height={600}
                 sizes="(max-width: 1024px) 100vw, 480px"
-                className="aspect-square h-auto w-full object-cover"
+                className="aspect-[4/3] h-auto w-full object-cover"
               />
             </div>
 
             <Card>
               <CardHeader>
-                <Badge tone="gold">How Inquiries Work</Badge>
+                <Badge tone="romance">How Enquiries Work</Badge>
                 <h2 className="pt-2 font-serif text-xl font-semibold">
-                  Transparent, honest delivery
+                  Transparent, data-minimised intake
                 </h2>
               </CardHeader>
               <CardBody>
@@ -69,23 +70,22 @@ export default function ContactPage() {
                     <strong className="text-[var(--color-ink-primary)]">
                       Prefilled Gmail Compose:
                     </strong>{" "}
-                    Valid submissions automatically open a formatted Gmail draft
-                    so you keep full control before pressing Send.
+                    When configured, valid submissions prepare an editable Gmail
+                    draft so you review everything before sending.
                   </li>
                   <li>
                     <strong className="text-[var(--color-ink-primary)]">
-                      Popup &amp; Email Fallbacks:
+                      Reliable Fallbacks:
                     </strong>{" "}
-                    If a browser blocks popups or you prefer Apple Mail or
-                    Outlook, instant one-click links and clipboard copy appear
-                    immediately.
+                    One-click email client links (<code>mailto:</code>) and clipboard copy
+                    remain available immediately.
                   </li>
                   <li>
                     <strong className="text-[var(--color-ink-primary)]">
-                      Lead Desk Sync ({siteConfig.leadCaptureProviderName}):
+                      Never Share Sensitive Documents Here:
                     </strong>{" "}
-                    Optionally logs your inquiry cleanly with our team inbox so
-                    nothing gets missed.
+                    Do not submit identity scans, bank details, or private
+                    credentials over standard contact forms.
                   </li>
                 </ul>
 
@@ -93,16 +93,16 @@ export default function ContactPage() {
                   <p>
                     <strong>Support Recipient:</strong>{" "}
                     {siteConfig.supportEmail ??
-                      "Awaiting owner confirmation (NEXT_PUBLIC_SUPPORT_EMAIL)"}
+                      "Pending confirmation (NEXT_PUBLIC_SUPPORT_EMAIL)"}
                   </p>
                 </div>
 
                 <div className="flex flex-wrap gap-2 pt-2">
-                  <ButtonLink href="/library" variant="secondary" size="sm">
-                    Browse Catalog
+                  <ButtonLink href="/catalogue" variant="secondary" size="sm">
+                    Catalogue Shell
                   </ButtonLink>
-                  <ButtonLink href="/copyright" variant="ghost" size="sm">
-                    Copyright Notice
+                  <ButtonLink href="/legal-notices" variant="ghost" size="sm">
+                    Removal Requests
                   </ButtonLink>
                 </div>
               </CardBody>

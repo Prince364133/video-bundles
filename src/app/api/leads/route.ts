@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit, extractClientKey } from "@/lib/server/rate-limit";
 import { submitToTrafficDirector } from "@/lib/traffic-director";
 import {
   validateContactForm,
@@ -9,6 +10,18 @@ import {
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
+  const rate = checkRateLimit(
+    extractClientKey(request, "leads"),
+    10,
+    15 * 60 * 1000,
+  );
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many inquiry requests. Please retry later." },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } },
+    );
+  }
+
   let rawBody: unknown;
   try {
     rawBody = await request.json();

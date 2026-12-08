@@ -3,23 +3,22 @@
 
 @theme inline {
   --color-canvas: var(--color-bg-canvas);
+  --color-blush: var(--color-bg-blush);
   --color-subtle: var(--color-bg-subtle);
   --color-card: var(--color-surface-card);
   --color-brand-tint: var(--color-surface-brand-tint);
-  --color-gold-tint: var(--color-surface-gold-tint);
+  --color-accent-tint: var(--color-surface-accent-tint);
 
   --color-brand: var(--color-brand-primary);
   --color-brand-hover: var(--color-brand-primary-hover);
-  --color-brand-muted: var(--color-brand-secondary);
+  --color-brand-romance: var(--color-brand-secondary);
+  --color-brand-wine: var(--color-brand-wine);
 
   --color-ink: var(--color-ink-primary);
   --color-ink-muted: var(--color-ink-secondary);
   --color-ink-inverse: var(--color-ink-inverse);
-  --color-ink-warm: var(--color-ink-inverse-warm);
-
-  --color-gold: var(--color-accent-gold);
-  --color-gold-ink: var(--color-accent-gold-ink);
-  --color-gold-light: var(--color-accent-gold-light);
+  --color-ink-blush: var(--color-ink-inverse-blush);
+  --color-ink-rose-light: var(--color-ink-rose-light);
 
   --color-border-hairline: var(--color-border-subtle);
   --color-border-control: var(--color-border-control);
@@ -61,10 +60,9 @@
     font-size: var(--text-body);
     line-height: var(--leading-body);
     overflow-wrap: break-word;
-    -webkit-tap-highlight-color: rgb(143 29 34 / 0.14);
+    -webkit-tap-highlight-color: rgb(163 15 45 / 0.14);
   }
 
-  /* Prevent unbreakable URLs/code from widening flex/grid items */
   :where(a, code) {
     overflow-wrap: anywhere;
   }
@@ -76,7 +74,6 @@
     block-size: auto;
   }
 
-  /* Balanced headings & orphan-free prose (applied selectively, never on *) */
   h1,
   h2,
   h3 {
@@ -109,7 +106,6 @@
   }
 }
 
-/* Tabular figures for prices, counts, indexes, and dates */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -133,11 +129,22 @@
 @keyframes sheet-slide-up {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes drawer-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
@@ -151,38 +158,16 @@
 }
 
 .sheet-dialog[open] {
-  animation: sheet-slide-up 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sheet-slide-up 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
-.sheet-dialog[open]::backdrop {
-  animation: sheet-backdrop-in 0.22s ease-out forwards;
+.drawer-dialog[open] {
+  animation: drawer-slide-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
-/* Animations and sheets cleanly scoped below */
-
-@keyframes quote-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-quote-marquee {
-  display: flex;
-  width: max-content;
-  animation: quote-marquee 26s linear infinite;
-  will-change: transform;
-}
-
-.animate-quote-marquee:hover,
-.animate-quote-marquee:focus-within {
-  animation-play-state: paused;
-}
-
-body:has([data-sticky-buy-bar]) {
-  padding-bottom: 5rem;
+.sheet-dialog[open]::backdrop,
+.drawer-dialog[open]::backdrop {
+  animation: sheet-backdrop-in 0.2s ease-out forwards;
 }
 
 /* ==========================================================================
@@ -190,12 +175,6 @@ body:has([data-sticky-buy-bar]) {
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-quote-marquee {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
   *,
   *::before,
   *::after {

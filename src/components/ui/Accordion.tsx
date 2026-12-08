@@ -16,8 +16,8 @@ export interface AccordionProps {
 }
 
 /**
- * Native <details>/<summary> disclosure accordion (accessible keyboard & Find-in-Page safe).
- * Follows modern-web-guidance: never nests heading elements inside <summary>.
+ * Native <details>/<summary> disclosure accordion (keyboard & Find-in-Page safe).
+ * Never nests heading elements inside <summary>.
  */
 export function Accordion({
   items,
@@ -39,7 +39,7 @@ export function Accordion({
           open={defaultOpenFirst && idx === 0}
           className="group"
         >
-          <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-sans text-base font-semibold text-[var(--color-ink-primary)] transition-[background-color] duration-150 hover:bg-[var(--color-bg-canvas)]/60 sm:px-6 [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-sans text-base font-semibold text-[var(--color-ink-primary)] transition-[background-color] duration-150 hover:bg-[var(--color-bg-blush)]/70 sm:px-6 [&::-webkit-details-marker]:hidden">
             <span>{item.question}</span>
             <ChevronDown
               aria-hidden="true"
@@ -51,7 +51,7 @@ export function Accordion({
               {item.answer}
             </p>
             {item.meta ? (
-              <p className="mt-2 text-xs font-medium text-[var(--color-accent-gold-ink)]">
+              <p className="mt-2 text-xs font-medium text-[var(--color-brand-primary)]">
                 {item.meta}
               </p>
             ) : null}

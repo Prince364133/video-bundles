@@ -70,7 +70,7 @@ export function mapValuesToFormFields(
     }
 
     if (mapping === "company" || label.includes("company")) {
-      values[field.id] = "The Better You Library Reader";
+      values[field.id] = "Crimson Romance Preview Inquiry";
       continue;
     }
 
@@ -108,7 +108,7 @@ export async function submitToTrafficDirector(
       synced: false,
       status: 503,
       message:
-        "Lead CRM form slug (TD_FORM_SLUG) is not configured in environment.",
+        "Support CRM form slug (TD_FORM_SLUG) is not configured in environment.",
     };
   }
 
@@ -125,7 +125,7 @@ export async function submitToTrafficDirector(
       return {
         synced: false,
         status: 502,
-        message: "Unable to load form schema from 180 Traffic Director.",
+        message: "Unable to load inquiry form schema from CRM desk.",
       };
     }
 
@@ -145,7 +145,7 @@ export async function submitToTrafficDirector(
         status: 422,
         upstreamPhoneRequired: true,
         message:
-          "180 Traffic Director currently marks Phone Number as required on this form. Enter a phone number to sync to the CRM, or deliver directly via Gmail Compose.",
+          "The support CRM currently marks Phone Number as required. Enter a phone number to sync, or send directly via Gmail Compose.",
       };
     }
 
@@ -169,7 +169,7 @@ export async function submitToTrafficDirector(
         synced: false,
         status: submitRes.status,
         message:
-          "180 Traffic Director declined the background lead submission; your Gmail draft remains ready to send directly.",
+          "Background CRM submission could not be completed; your Gmail draft remains ready to send directly.",
       };
     }
 
@@ -189,7 +189,7 @@ export async function submitToTrafficDirector(
       synced: false,
       status: 502,
       message:
-        "Lead CRM service is temporarily unreachable; you can still send directly via Gmail Compose.",
+        "Support CRM service is temporarily unreachable; you can still send directly via Gmail Compose.",
     };
   }
 }

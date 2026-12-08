@@ -1,34 +1,33 @@
 /* ==========================================================================
-   The Better You Library — Design System Tokens
-   1:1 synchronized with docs/DESIGN.md and docs/DESIGN_TOKENS.md
+   Crimson Romance — Design System Tokens
+   1:1 synchronized with docs/DESIGN_SYSTEM.md and docs/DESIGN_TOKENS.md
    ========================================================================== */
 
 :root {
   /* --------------------------------------------------------------------------
      1. COLOR TOKENS — Brand, Surfaces, Ink & Borders
      -------------------------------------------------------------------------- */
-  --color-bg-canvas: #faf6f5;           /* Warm Alabaster ivory paper canvas */
-  --color-bg-subtle: #f2eaea;           /* Secondary rose-parchment alternating bands */
-  --color-surface-card: #ffffff;        /* Elevated crisp card surface */
-  --color-surface-brand-tint: #fbecee;  /* Soft rose-blush wash (7.75:1 w/ crimson ink) */
-  --color-surface-gold-tint: #faf3e6;   /* Soft warm champagne gold wash */
+  --color-bg-canvas: #ffffff;            /* Pure White primary canvas */
+  --color-bg-blush: #fff7f7;             /* Blush White secondary soft band */
+  --color-bg-subtle: #fff7f7;            /* Blush White surface alias */
+  --color-surface-card: #ffffff;         /* Elevated crisp card surface */
+  --color-surface-brand-tint: #fdecee;   /* Soft rose-blush wash (6.91:1 w/ Crimson) */
+  --color-surface-accent-tint: #fff0f2;  /* Soft Romance Red tint */
 
-  --color-brand-primary: #8f1d22;       /* Editorial Crimson primary (8.27:1 on canvas) */
-  --color-brand-primary-hover: #6e1418; /* Deep Burgundy hover/active (11.82:1 w/ white) */
-  --color-brand-secondary: #a83237;     /* Muted crimson accent */
+  --color-brand-primary: #a30f2d;        /* Crimson primary CTA (7.88:1 on White) */
+  --color-brand-primary-hover: #7a0b22;  /* Deep Crimson hover/active (11.06:1 w/ White) */
+  --color-brand-secondary: #d92745;      /* Romance Red accent (4.85:1 w/ White) */
+  --color-brand-wine: #5e091a;           /* Deep Wine editorial contrast band */
 
-  --color-ink-primary: #1b1618;         /* Warm espresso-charcoal reading ink (16.66:1) */
-  --color-ink-secondary: #5a4e52;       /* Muted slate-plum ink (7.39:1 on canvas) */
-  --color-ink-inverse: #ffffff;         /* Pure white on crimson/dark fills (8.87:1) */
-  --color-ink-inverse-warm: #faf6f5;    /* Warm alabaster text on Crimson sections */
+  --color-ink-primary: #251d20;          /* Primary Text (16.47:1 on White) */
+  --color-ink-secondary: #766a6e;        /* Secondary Text (5.18:1 on White, 4.90:1 on Blush) */
+  --color-ink-inverse: #ffffff;          /* White text on Crimson/Wine fills */
+  --color-ink-inverse-blush: #fff7f7;    /* Blush White text on Crimson/Wine surfaces */
+  --color-ink-rose-light: #ffe4e8;       /* Soft rose accent ink on Deep Wine */
 
-  --color-accent-gold: #b58a4a;         /* Decorative hairline & dark-card ornament ONLY */
-  --color-accent-gold-ink: #7a561e;     /* Accessible antique gold text (6.16:1+) */
-  --color-accent-gold-light: #fde2b8;   /* Soft champagne highlight on Crimson (7.08:1) */
-
-  --color-border-subtle: #e5dbda;       /* Warm rose-hairline divider */
-  --color-border-control: #756a6c;      /* Interactive control border (4.85:1 WCAG 1.4.11) */
-  --color-focus-ring: #8f1d22;          /* Visible crimson keyboard focus ring */
+  --color-border-subtle: #f0dce0;        /* Soft blush-rose hairline divider */
+  --color-border-control: #8c7d82;       /* Interactive control border (3.71:1+ WCAG 1.4.11) */
+  --color-focus-ring: #a30f2d;           /* Visible Crimson keyboard focus ring */
 
   /* Semantic Status Colors (Always paired with icon + text) */
   --color-status-success-fg: #166534;
@@ -93,30 +92,30 @@
   --container-reading: 48rem;   /* 768px long-form max */
   --gutter-inline: clamp(1rem, 4vw, 3rem);
 
-  --target-size-min: 24px;      /* WCAG 2.5.8 baseline; bumped to 44px on coarse pointer */
-  --target-size-touch: 44px;    /* Primary CTA & touch control minimum */
-  --header-height: 4.5rem;      /* 72px compact sticky header */
+  --target-size-min: 24px;
+  --target-size-touch: 44px;
+  --header-height: 4.5rem;      /* 72px sticky header */
 
   /* --------------------------------------------------------------------------
      4. BORDER RADII & BORDERS
      -------------------------------------------------------------------------- */
-  --radius-sm: 0.25rem;   /* 4px badges */
-  --radius-md: 0.5rem;    /* 8px buttons & inputs */
-  --radius-lg: 0.75rem;   /* 12px cards & specimens */
-  --radius-xl: 1rem;      /* 16px feature containers & dialogs */
-  --radius-pill: 9999px;  /* Filter chips */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-pill: 9999px;
 
   --border-width-hairline: 1px;
   --border-width-accent: 2px;
   --border-width-focus: 3px;
 
   /* --------------------------------------------------------------------------
-     5. ELEVATION / SHADOWS (Restrained Paper Shadows)
+     5. ELEVATION / SHADOWS (Restrained Editorial Shadows)
      -------------------------------------------------------------------------- */
   --shadow-none: none;
-  --shadow-card: 0 2px 8px rgb(27 22 24 / 0.05);
-  --shadow-card-hover: 0 12px 28px rgb(27 22 24 / 0.09);
-  --shadow-drawer: 0 20px 48px rgb(27 22 24 / 0.2);
+  --shadow-card: 0 2px 10px rgb(37 29 32 / 0.05);
+  --shadow-card-hover: 0 12px 28px rgb(37 29 32 / 0.09);
+  --shadow-drawer: 0 20px 48px rgb(37 29 32 / 0.18);
 
   /* --------------------------------------------------------------------------
      6. MOTION & Z-INDEX LAYERS

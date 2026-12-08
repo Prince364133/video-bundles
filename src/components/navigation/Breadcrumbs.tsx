@@ -24,7 +24,7 @@ export function Breadcrumbs({
         className={cn(
           "flex flex-wrap items-center gap-1.5 text-sm",
           isDark
-            ? "text-[#FAF6F5]/80"
+            ? "text-[#FFF7F7]/85"
             : "text-[var(--color-ink-secondary)]",
         )}
       >
@@ -54,7 +54,7 @@ export function Breadcrumbs({
                   className={cn(
                     "inline-flex min-h-[32px] items-center underline-offset-4 hover:underline",
                     isDark
-                      ? "text-[#FDE2B8] hover:text-white"
+                      ? "text-[var(--color-ink-rose-light)] hover:text-white"
                       : "hover:text-[var(--color-brand-primary)]",
                   )}
                 >

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 
 export const alt =
-  "The Better You Library — The Iconic 15 and The Hidden Shelf curated personal-growth digital collection";
+  "Crimson Romance — Stories that bring people closer (Platform Preview Under Review)";
 export const size = {
   width: 1200,
   height: 630,
@@ -19,10 +19,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#FAF6F5",
+          backgroundColor: "#FFF7F7",
           padding: "56px 64px",
-          border: "14px solid #8F1D22",
-          color: "#1B1618",
+          border: "14px solid #A30F2D",
+          color: "#251D20",
           fontFamily: "Georgia, serif",
         }}
       >
@@ -37,41 +37,40 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "14px",
               fontSize: "24px",
               fontWeight: 700,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
-              color: "#8F1D22",
+              color: "#A30F2D",
               fontFamily: "system-ui, sans-serif",
             }}
           >
-            <span>THE BETTER YOU • LIBRARY</span>
+            <span>CRIMSON ROMANCE</span>
           </div>
           <div
             style={{
               display: "flex",
               padding: "10px 20px",
               borderRadius: "8px",
-              backgroundColor: "#8F1D22",
-              color: "#FAF6F5",
-              fontSize: "20px",
+              backgroundColor: "#A30F2D",
+              color: "#FFFFFF",
+              fontSize: "18px",
               fontWeight: 600,
               fontFamily: "system-ui, sans-serif",
             }}
           >
-            ENGLISH &amp; HINDI • PDF + EPUB
+            PLATFORM PREVIEW • UNDER REVIEW
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           <div
             style={{
-              fontSize: "66px",
+              fontSize: "64px",
               fontWeight: 700,
               lineHeight: 1.12,
               letterSpacing: "-0.02em",
-              color: "#1B1618",
+              color: "#251D20",
               maxWidth: "960px",
             }}
           >
@@ -82,12 +81,12 @@ export default function OpenGraphImage() {
               display: "flex",
               fontSize: "28px",
               lineHeight: 1.4,
-              color: "#5A4E52",
-              maxWidth: "880px",
+              color: "#766A6E",
+              maxWidth: "900px",
               fontFamily: "system-ui, sans-serif",
             }}
           >
-            {`${siteConfig.secondaryTagline} Available in 15-Book, 14-Book, and Complete 29-Book English & Hindi bundles.`}
+            {siteConfig.description}
           </div>
         </div>
 
@@ -96,19 +95,17 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "2px solid #E5DBDA",
+            borderTop: "2px solid #F0DCE0",
             paddingTop: "24px",
-            fontSize: "22px",
-            color: "#8F1D22",
+            fontSize: "20px",
+            color: "#A30F2D",
             fontWeight: 600,
             fontFamily: "system-ui, sans-serif",
           }}
         >
-          <span>15 Books (₹499)</span>
+          <span>Non-Transactional Editorial Preview</span>
           <span>•</span>
-          <span>14 Books (₹999)</span>
-          <span>•</span>
-          <span>All 29 Books (₹1,499)</span>
+          <span>Rights &amp; Compliance Gated</span>
         </div>
       </div>
     ),

@@ -21,8 +21,8 @@ export function NavLinks({
       className={cn(
         "flex",
         orientation === "horizontal"
-          ? "flex-row items-center gap-1 sm:gap-2"
-          : "flex-col gap-1",
+          ? "flex-row items-center gap-1 lg:gap-1.5"
+          : "flex-col gap-1.5",
       )}
     >
       {siteConfig.primaryNav.map((item) => {
@@ -38,11 +38,11 @@ export function NavLinks({
               onClick={onNavigate}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "relative inline-flex min-h-[40px] items-center rounded-[var(--radius-md)] px-2 py-1.5 text-xs font-medium transition-[background-color,color] duration-150 sm:min-h-[44px] sm:px-3 sm:py-2 sm:text-sm",
+                "relative inline-flex min-h-[44px] items-center rounded-[var(--radius-md)] px-3 py-2 text-sm font-medium transition-[background-color,color] duration-150",
                 orientation === "vertical" && "w-full justify-between text-base",
                 isActive
                   ? "bg-[var(--color-surface-brand-tint)] font-semibold text-[var(--color-brand-primary)] underline decoration-[var(--color-brand-primary)] decoration-2 underline-offset-4"
-                  : "text-[var(--color-ink-primary)] hover:bg-[var(--color-bg-subtle)]",
+                  : "text-[var(--color-ink-primary)] hover:bg-[var(--color-bg-blush)] hover:text-[var(--color-brand-primary)]",
               )}
             >
               {item.label}

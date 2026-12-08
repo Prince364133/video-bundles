@@ -1,28 +1,21 @@
 import { NextResponse } from "next/server";
-import { verifySessionAndResolveDelivery } from "@/lib/one-eighty-pay";
+import { getDisabledDeliveryResponsePayload } from "@/lib/commerce-lock";
+import { recordAuditEvent } from "@/lib/server/audit";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const sessionId = searchParams.get("session_id") ?? "";
+export async function GET() {
+  await recordAuditEvent({
+    actorId: "public",
+    actorRole: "PUBLIC",
+    action: "COMMERCE_ENDPOINT_BLOCKED",
+    targetType: "COMMERCE",
+    targetId: "/api/delivery",
+    reason: "Blocked delivery resolution while media delivery is disabled",
+  });
 
-  const resolution = await verifySessionAndResolveDelivery(sessionId);
-  if (!resolution.verified) {
-    return NextResponse.json(
-      { verified: false, error: resolution.reason },
-      { status: resolution.status },
-    );
-  }
-
-  return NextResponse.json(
-    {
-      verified: true,
-      orderId: resolution.orderId,
-      deliveryUrl: resolution.deliveryUrl,
-      approvedCount: resolution.approvedCount,
-      approvedTitles: resolution.approvedTitles,
-    },
-    { status: 200 },
-  );
+  return NextResponse.json(getDisabledDeliveryResponsePayload(), {
+    status: 503,
+    headers: { "Cache-Control": "no-store" },
+  });
 }

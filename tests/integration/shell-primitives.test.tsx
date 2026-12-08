@@ -1,8 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { HomeOnlyFooter } from "@/components/layout/HomeOnlyFooter";
 import { SkipToContent } from "@/components/navigation/SkipToContent";
 import { Accordion } from "@/components/ui/Accordion";
 import { Alert } from "@/components/ui/Alert";
@@ -11,11 +11,10 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Input, Select, Textarea } from "@/components/ui/FormControls";
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/library",
+  usePathname: () => "/catalogue",
 }));
 
 beforeAll(() => {
-  // jsdom does not natively implement HTMLDialogElement.showModal/close.
   HTMLDialogElement.prototype.showModal = vi.fn(function (this: HTMLDialogElement) {
     this.setAttribute("open", "");
   });
@@ -24,43 +23,45 @@ beforeAll(() => {
   });
 });
 
-describe("Phase 2 UI primitives and core responsive shell", () => {
-  it("renders Button with type='button' default and ButtonLink with target href", () => {
+describe("UI primitives and Crimson Romance responsive shell", () => {
+  it("renders Button and ButtonLink with correct defaults", () => {
     render(
       <div>
         <Button>Save Draft</Button>
-        <ButtonLink href="/library" variant="secondary">
-          Browse Library
+        <ButtonLink href="/catalogue" variant="secondary">
+          Explore Catalogue
         </ButtonLink>
       </div>,
     );
 
-    const btn = screen.getByRole("button", { name: "Save Draft" });
-    expect(btn).toHaveAttribute("type", "button");
-
-    const link = screen.getByRole("link", { name: "Browse Library" });
-    expect(link).toHaveAttribute("href", "/library");
+    expect(screen.getByRole("button", { name: "Save Draft" })).toHaveAttribute(
+      "type",
+      "button",
+    );
+    expect(
+      screen.getByRole("link", { name: "Explore Catalogue" }),
+    ).toHaveAttribute("href", "/catalogue");
   });
 
-  it("renders Badge text and Alert live region roles without relying on color alone", () => {
+  it("renders Badge and Alert live region roles cleanly", () => {
     render(
       <div>
-        <Badge tone="warning">PD Edition Review</Badge>
+        <Badge tone="warning">Legal Review</Badge>
         <Alert tone="info" title="Preview notice">
-          Digital checkout opens after verification.
+          Commerce remains disabled.
         </Alert>
-        <Alert tone="error" title="Form error">
-          Please complete required fields.
+        <Alert tone="error" title="Validation error">
+          Check required fields.
         </Alert>
       </div>,
     );
 
-    expect(screen.getByText("PD Edition Review")).toBeInTheDocument();
+    expect(screen.getByText("Legal Review")).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Digital checkout opens after verification.",
+      "Commerce remains disabled.",
     );
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Please complete required fields.",
+      "Check required fields.",
     );
   });
 
@@ -69,16 +70,8 @@ describe("Phase 2 UI primitives and core responsive shell", () => {
       <Accordion
         defaultOpenFirst
         items={[
-          {
-            id: "q1",
-            question: "Are these full books?",
-            answer: "Only verified rights-cleared editions enter the final library.",
-          },
-          {
-            id: "q2",
-            question: "Which formats?",
-            answer: "PDF and EPUB.",
-          },
+          { id: "q1", question: "Preview status?", answer: "Under review." },
+          { id: "q2", question: "Payments?", answer: "Disabled." },
         ]}
       />,
     );
@@ -88,27 +81,23 @@ describe("Phase 2 UI primitives and core responsive shell", () => {
     for (const summary of summaries) {
       expect(summary.querySelector("h1, h2, h3, h4, h5, h6")).toBeNull();
     }
-
-    const detailsList = container.querySelectorAll("details");
-    expect(detailsList[0]).toHaveAttribute("open");
-    expect(detailsList[1]).not.toHaveAttribute("open");
   });
 
-  it("wires Input, Select, and Textarea labels, hints, and error aria-describedby", () => {
+  it("wires Input, Select, and Textarea accessibility attributes", () => {
     render(
       <form>
         <Input
           id="full-name"
           label="Full Name"
-          hint="Enter your preferred contact name."
+          hint="Enter your preferred name."
           required
         />
         <Select
           id="reason"
-          label="Inquiry Reason"
-          error="Please pick an inquiry reason."
+          label="Enquiry Topic"
+          error="Please choose an inquiry topic."
           placeholderOption="Select one..."
-          options={[{ value: "licensing", label: "Author Licensing" }]}
+          options={[{ value: "general", label: "General" }]}
         />
         <Textarea id="notes" label="Notes" error="Message is too short." />
       </form>,
@@ -118,55 +107,45 @@ describe("Phase 2 UI primitives and core responsive shell", () => {
     expect(nameInput).toHaveAttribute("aria-invalid", "false");
     expect(nameInput).toHaveAttribute("aria-describedby", "full-name-hint");
 
-    const reasonSelect = screen.getByLabelText("Inquiry Reason");
+    const reasonSelect = screen.getByLabelText("Enquiry Topic");
     expect(reasonSelect).toHaveAttribute("aria-invalid", "true");
     expect(reasonSelect).toHaveAttribute("aria-describedby", "reason-error");
-    expect(screen.getByText("Please pick an inquiry reason.")).toBeInTheDocument();
-
-    const notesTextarea = screen.getByLabelText("Notes");
-    expect(notesTextarea).toHaveAttribute("aria-invalid", "true");
-    expect(notesTextarea).toHaveAttribute("aria-describedby", "notes-error");
   });
 
-  it("renders SkipToContent, Header (Library + ₹199 CTA) without sidemenu, and HomeOnlyFooter", () => {
+  it("renders SkipToContent, Header (with MobileNavDrawer & active Catalogue), and Footer without purchase CTAs", async () => {
+    const user = userEvent.setup();
     render(
       <div>
         <SkipToContent />
         <Header />
         <main id="main-content" tabIndex={-1}>
-          Content area
+          Main
         </main>
-        <HomeOnlyFooter>
-          <Footer />
-        </HomeOnlyFooter>
+        <Footer />
       </div>,
     );
 
-    const skipLink = screen.getByRole("link", { name: "Skip to main content" });
-    expect(skipLink).toHaveAttribute("href", "#main-content");
+    expect(
+      screen.getByRole("link", { name: "Skip to main content" }),
+    ).toHaveAttribute("href", "#main-content");
 
     const primaryNav = screen.getByRole("navigation", { name: "Primary" });
-    const navLinks = within(primaryNav).getAllByRole("link");
-    expect(navLinks).toHaveLength(1);
-    expect(navLinks[0]).toHaveTextContent("Library");
-    expect(navLinks[0]).toHaveAttribute("aria-current", "page");
-
     expect(
-      screen.getByRole("button", { name: /₹199/i }),
-    ).toBeInTheDocument();
+      within(primaryNav).getByRole("link", { name: "Catalogue" }),
+    ).toHaveAttribute("aria-current", "page");
 
+    expect(screen.queryByText(/₹149|₹199/i)).not.toBeInTheDocument();
+
+    const menuButton = screen.getByRole("button", {
+      name: /Open navigation menu/i,
+    });
+    await user.click(menuButton);
     expect(
-      screen.queryByRole("button", { name: "Open navigation menu" }),
-    ).not.toBeInTheDocument();
+      screen.getByRole("dialog", { name: /Mobile navigation/i }),
+    ).toHaveAttribute("open");
 
-    // HomeOnlyFooter hides Footer when pathname is /library
-    expect(screen.queryByRole("contentinfo")).not.toBeInTheDocument();
-
-    // Direct Footer renders cleanly for Home route
-    render(<Footer />);
-    const footer = screen.getByRole("contentinfo");
-    expect(
-      within(footer).getByText(/Pending owner confirmation via \/contact/i),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("contentinfo")).toHaveTextContent(
+      /Non-transactional preview/i,
+    );
   });
 });

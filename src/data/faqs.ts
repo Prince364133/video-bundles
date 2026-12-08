@@ -1,72 +1,46 @@
-import type { FaqEntry } from "@/types/library";
+import type { FaqEntry } from "@/types/catalogue";
 
-/**
- * Practical FAQs grounded strictly in DATA.md.
- * Unconfirmed commercial terms explicitly signal pending owner finalization rather than inventing answers.
- */
-export const faqEntries: readonly FaqEntry[] = [
+export const helpFaqs: readonly FaqEntry[] = [
   {
-    id: "full-books-or-summaries",
-    question: "Are these full books or short summaries?",
+    id: "preview-status",
+    question: "Why is this platform currently marked as an Under-Review Preview?",
     answer:
-      "The goal is a curated library of complete, rights-cleared ebooks (in PDF and EPUB) paired with original one-page editorial guides and reading trackers—never generic 1,000-file dumps. The exact final launch title count depends on our active dual-jurisdiction rights verification and indie-author agreements.",
-    confirmationStatus: "confirmed",
-    category: "formats",
+      "Crimson Romance is operating strictly as a non-transactional design and governance preview while legal counsel, content-rights documentation, performer consent verification, hosting-provider policies, and payment-processor approvals remain under formal review. No commercial catalogue is active for sale or streaming.",
+    category: "platform",
   },
   {
-    id: "legal-and-copyright-basis",
-    question: "How do you handle book copyright and licensing?",
+    id: "can-i-purchase-or-stream",
+    question: "Can I purchase an offer or watch commercial video content right now?",
     answer:
-      "Every title on our catalog page displays an explicit rights status. Modern copyrighted bestsellers are currently flagged as Rights Review or Territory Restricted and are never offered for paid download without documented commercial licensing. Only verified dual-jurisdiction (US + India) public-domain editions, written indie-author partnerships, or original brand guides can enter the live purchasable bundle.",
-    confirmationStatus: "confirmed",
-    category: "licensing",
+      "No. Checkout, payment processing, and media playback/delivery are completely disabled in this preview. Catalogue cards use safe, non-explicit editorial placeholders solely to preview layout and content-governance structure.",
+    category: "platform",
   },
   {
-    id: "file-formats-and-devices",
-    question: "Which file formats and reading devices are supported?",
+    id: "editorial-standards",
+    question: "What editorial and consent standards govern future submissions?",
     answer:
-      "The collection is designed around DRM-free EPUB and PDF files so you can read comfortably on Amazon Kindle (via Send to Kindle), Apple Books on iPhone and iPad, Kobo e-readers, Android tablets, and Mac or Windows computers.",
-    confirmationStatus: "confirmed",
-    category: "formats",
+      "Every item submitted to the administrative catalogue defaults to DRAFT and must pass rights ownership verification, verified adult performer age checks, documented informed consent, independent legal review, territory clearance, and written hosting-provider acceptance before becoming eligible for APPROVED status.",
+    category: "standards",
   },
   {
-    id: "why-hidden-shelf",
-    question: "Are the titles in The Hidden Shelf banned or censored books?",
+    id: "privacy-data-minimisation",
+    question: "What personal information does this preview collect?",
     answer:
-      "No. We never misrepresent books as banned or suppressed. The Hidden Shelf simply groups overlooked classics, stoic and contemplative philosophy, and deeper human-behavior perspectives that receive less attention than mainstream bestseller lists.",
-    confirmationStatus: "confirmed",
-    category: "licensing",
+      "Public browsing requires no user account and loads no third-party advertising pixels. When you submit an inquiry or legal removal request, only the contact details and description you intentionally provide are processed.",
+    category: "privacy",
   },
   {
-    id: "one-time-vs-subscription",
-    question: "Is this a recurring subscription or a one-time purchase?",
+    id: "takedown-and-reporting",
+    question: "How do rights holders or individuals submit a legal concern or removal request?",
     answer:
-      "The Better You Library is structured as a one-time purchase across three bundles (₹499 for the 15 Top Self-Help bundle, ₹999 for the 14 Hidden Shelf psychology bundle, and ₹1,499 for all 29 books combined) rather than a monthly recurring app subscription.",
-    confirmationStatus: "pending_owner_input",
-    category: "pricing",
+      "Visit our Legal Notices & Removal Requests page (/legal-notices) or Contact page (/contact). Disputed records can be immediately placed into SUSPENDED or REMOVED state with an immutable audit entry.",
+    category: "legal",
   },
   {
-    id: "how-delivery-works",
-    question: "How are the files delivered after checkout?",
+    id: "future-payments-and-hosting",
+    question: "Which payment and media providers are currently integrated?",
     answer:
-      "Completed orders through 180 Pay verify server-side, redirect directly to your Thank You & Delivery confirmation page with your chosen English or Hindi preference, and trigger automated email dispatch once live release files clear review.",
-    confirmationStatus: "pending_owner_input",
-    category: "delivery",
-  },
-  {
-    id: "refund-policy-terms",
-    question: "What is the refund policy for digital downloads?",
-    answer:
-      "Exact refund eligibility (for example, file troubleshooting support vs. a 7-day or 14-day window aligned with 180 Pay processor terms) is currently marked as a draft policy pending final owner confirmation before live sales launch.",
-    confirmationStatus: "pending_owner_input",
-    category: "pricing",
-  },
-  {
-    id: "all-29-at-launch",
-    question: "Will all 29 shortlist titles be downloadable on day one?",
-    answer:
-      "Not necessarily. Several famous modern titles on the shortlist remain under active publisher copyright, and some older classics vary between US and Indian copyright terms. Any title without approved dual-jurisdiction clearance or written license stays excluded from paid downloads until cleared or replaced by verified public-domain or indie-licensed editions.",
-    confirmationStatus: "confirmed",
-    category: "licensing",
+      "None are active. Payment and media delivery remain intentionally disabled interface placeholders until each provider's compliance team reviews the exact business model and issues written approval.",
+    category: "platform",
   },
 ] as const;

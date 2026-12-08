@@ -27,11 +27,10 @@ export interface LegalDocumentShellProps {
 }
 
 const legalRoutes = [
-  { label: "Terms of Service", href: "/terms" },
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Refund Policy", href: "/refund-policy" },
-  { label: "Delivery Policy", href: "/delivery-policy" },
-  { label: "Copyright & Takedown", href: "/copyright" },
+  { label: "Privacy Policy (Draft)", href: "/privacy" },
+  { label: "Terms of Use (Draft)", href: "/terms" },
+  { label: "Refund Policy (Draft)", href: "/refund-policy" },
+  { label: "Legal & Removal Notices", href: "/legal-notices" },
 ] as const;
 
 export function LegalDocumentShell({
@@ -57,7 +56,7 @@ export function LegalDocumentShell({
 
         <header className="space-y-4 border-b border-[var(--color-border-subtle)] pb-6">
           <div className="flex flex-wrap items-center gap-3">
-            <Badge tone="warning">Draft Policy • Pre-Launch Preview</Badge>
+            <Badge tone="warning">Draft Policy • Pending Legal Review</Badge>
             <span className="font-mono text-xs text-[var(--color-ink-secondary)]">
               Draft Date: {lastUpdatedLabel}
             </span>
@@ -72,25 +71,29 @@ export function LegalDocumentShell({
 
         <Alert
           tone="warning"
-          title="Owner Confirmation Required Before Live Sales"
+          title="Legal Counsel & Owner Review Required Before Live Operations"
         >
           <p>
-            This policy draft documents honest pre-launch principles. Do not
-            treat these terms as final until the owner confirms and populates the
-            unresolved business fields below:
+            This policy placeholder is provided strictly for legal review on the
+            non-transactional preview. Do not treat these draft sections as final
+            binding terms until qualified legal counsel and the platform operator
+            confirm the unresolved disclosures below:
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-xs">
             <li>
               <strong>Operator Legal Entity:</strong>{" "}
-              {siteConfig.legalEntityName ?? "[MISSING_OWNER_INPUT: Legal entity or sole proprietor name]"}
+              {siteConfig.legalEntityName ??
+                "[MISSING_OWNER_INPUT: Registered legal entity name & registration number]"}
             </li>
             <li>
-              <strong>Business Address:</strong>{" "}
-              {siteConfig.businessAddress ?? "[MISSING_OWNER_INPUT: Registered correspondence address]"}
+              <strong>Business Correspondence Address:</strong>{" "}
+              {siteConfig.businessAddress ??
+                "[MISSING_OWNER_INPUT: Registered business & grievance correspondence address]"}
             </li>
             <li>
-              <strong>Customer Support Email:</strong>{" "}
-              {siteConfig.supportEmail ?? "[MISSING_OWNER_INPUT: Monitored customer support email]"}
+              <strong>Monitored Support / Legal Email:</strong>{" "}
+              {siteConfig.supportEmail ??
+                "[MISSING_OWNER_INPUT: Monitored legal & customer support email]"}
             </li>
             {missingOwnerInputs.map((item) => (
               <li key={item}>{item}</li>
@@ -119,11 +122,11 @@ export function LegalDocumentShell({
         </div>
 
         <nav
-          aria-label="Draft policy pages"
+          aria-label="Draft legal and compliance pages"
           className="border-t border-[var(--color-border-subtle)] pt-6"
         >
-          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-            Related Policy Drafts
+          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--color-brand-primary)]">
+            Policy &amp; Compliance Documents
           </p>
           <ul className="flex flex-wrap gap-2">
             {legalRoutes.map((route) => {
@@ -136,7 +139,7 @@ export function LegalDocumentShell({
                     className={
                       isCurrent
                         ? "inline-flex min-h-[40px] items-center rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-3.5 py-2 text-xs font-semibold text-[var(--color-ink-inverse)]"
-                        : "inline-flex min-h-[40px] items-center rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] px-3.5 py-2 text-xs font-medium text-[var(--color-ink-primary)] hover:bg-[var(--color-bg-subtle)]"
+                        : "inline-flex min-h-[40px] items-center rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-blush)] px-3.5 py-2 text-xs font-medium text-[var(--color-ink-primary)] hover:bg-[var(--color-surface-brand-tint)]"
                     }
                   >
                     {route.label}

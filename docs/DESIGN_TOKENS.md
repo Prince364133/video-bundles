@@ -1,41 +1,35 @@
 # DESIGN_TOKENS.md — Centralized CSS Custom Properties & Theme Map
-## Project: The Better You Library
 
-> **Synchronization Rule:** Every value below maps 1:1 to `docs/DESIGN.md` and will be implemented verbatim in `src/styles/tokens.css` and Tailwind CSS v4 `@theme` inside `src/styles/globals.css` during Phase 2.
-
----
-
-## 1. Complete CSS Token Sheet (`src/styles/tokens.css`)
+> **Synchronization Rule:** Every custom property below matches `src/styles/tokens.css` and Tailwind CSS v4 `@theme inline` inside `src/styles/globals.css` 1:1.
 
 ```css
 :root {
-  /* =========================================================
-     1. COLOR TOKENS — Brand, Surfaces, Ink & Borders
-     ========================================================= */
-  --color-bg-canvas: #faf6f5;           /* Warm Alabaster ivory paper canvas */
-  --color-bg-subtle: #f2eaea;           /* Secondary rose-parchment alternating bands */
-  --color-surface-card: #ffffff;        /* Elevated crisp card surface */
-  --color-surface-brand-tint: #fbecee;  /* Soft rose-blush wash (7.75:1 w/ crimson ink) */
-  --color-surface-gold-tint: #faf3e6;   /* Soft warm champagne gold wash */
+  /* --------------------------------------------------------------------------
+     1. COLOR TOKENS — Crimson Romance Brand, Surfaces, Ink & Borders
+     -------------------------------------------------------------------------- */
+  --color-bg-canvas: #ffffff;            /* Pure White primary canvas */
+  --color-bg-blush: #fff7f7;             /* Blush White secondary editorial band */
+  --color-bg-subtle: #fff7f7;            /* Alias to Blush White for shared primitives */
+  --color-surface-card: #ffffff;         /* Elevated crisp card surface */
+  --color-surface-brand-tint: #fdecee;   /* Soft rose-blush wash (6.91:1 w/ Crimson) */
+  --color-surface-accent-tint: #fff0f2;  /* Soft Romance Red highlight surface */
 
-  --color-brand-primary: #8f1d22;       /* Editorial Crimson primary (8.27:1 on canvas) */
-  --color-brand-primary-hover: #6e1418; /* Deep Burgundy hover/active (11.82:1 w/ white) */
-  --color-brand-secondary: #a83237;     /* Muted crimson accent */
+  --color-brand-primary: #a30f2d;        /* Crimson primary CTA & brand (7.88:1 w/ White) */
+  --color-brand-primary-hover: #7a0b22;  /* Deep Crimson hover/active (11.06:1 w/ White) */
+  --color-brand-secondary: #d92745;      /* Romance Red accent (4.85:1 w/ White) */
+  --color-brand-wine: #5e091a;           /* Deep Wine editorial contrast surface */
 
-  --color-ink-primary: #1b1618;         /* Warm espresso-charcoal reading ink (16.66:1) */
-  --color-ink-secondary: #5a4e52;       /* Muted slate-plum ink (7.39:1 on canvas) */
-  --color-ink-inverse: #ffffff;         /* Pure white on crimson/dark fills (8.87:1) */
-  --color-ink-inverse-warm: #faf6f5;    /* Warm alabaster text on Crimson sections */
+  --color-ink-primary: #251d20;          /* Primary Text (16.47:1 on White; 15.60:1 on Blush) */
+  --color-ink-secondary: #766a6e;        /* Secondary Text (5.18:1 on White; 4.90:1 on Blush) */
+  --color-ink-inverse: #ffffff;          /* White text on Crimson / Wine fills */
+  --color-ink-inverse-blush: #fff7f7;    /* Blush White text on dark Crimson/Wine surfaces */
+  --color-ink-rose-light: #ffe4e8;       /* Soft rose eyebrow ink on Deep Wine (11.45:1) */
 
-  --color-accent-gold: #b58a4a;         /* Decorative hairline & dark-card ornament ONLY */
-  --color-accent-gold-ink: #7a561e;     /* Accessible antique gold text (6.16:1+) */
-  --color-accent-gold-light: #fde2b8;   /* Soft champagne highlight on Crimson (7.08:1) */
+  --color-border-subtle: #f0dce0;        /* Soft blush-rose hairline divider */
+  --color-border-control: #8c7d82;       /* Interactive control border (3.71:1+ WCAG 1.4.11) */
+  --color-focus-ring: #a30f2d;           /* Visible Crimson keyboard focus ring */
 
-  --color-border-subtle: #e5dbda;       /* Warm rose-hairline divider */
-  --color-border-control: #756a6c;      /* Interactive control border (4.85:1 WCAG 1.4.11) */
-  --color-focus-ring: #8f1d22;          /* Visible crimson keyboard focus ring */
-
-  /* Semantic Status Colors (Always paired with icon + text) */
+  /* Semantic Status Colors (Paired with icons & explicit text) */
   --color-status-success-fg: #166534;
   --color-status-success-bg: #ecfdf3;
   --color-status-success-border: #86efac;
@@ -52,14 +46,13 @@
   --color-status-info-bg: #eff6ff;
   --color-status-info-border: #93c5fd;
 
-  /* =========================================================
+  /* --------------------------------------------------------------------------
      2. TYPOGRAPHY TOKENS
-     ========================================================= */
+     -------------------------------------------------------------------------- */
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Fluid rem scales (max <= 2.5x min to protect WCAG 1.4.4 200% zoom) */
   --text-display: clamp(2.125rem, 1.45rem + 2.8vw, 3.75rem);
   --text-h1: clamp(1.875rem, 1.35rem + 2.1vw, 3rem);
   --text-h2: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem);
@@ -77,55 +70,49 @@
   --measure-prose: 65ch;
   --measure-narrow: 52ch;
 
-  /* =========================================================
+  /* --------------------------------------------------------------------------
      3. SPACING, CONTAINERS & TARGET SIZING
-     ========================================================= */
-  --space-1: 0.25rem;   /* 4px */
-  --space-2: 0.5rem;    /* 8px */
-  --space-3: 0.75rem;   /* 12px */
-  --space-4: 1rem;      /* 16px */
-  --space-5: 1.25rem;   /* 20px */
-  --space-6: 1.5rem;    /* 24px */
-  --space-8: 2rem;      /* 32px */
-  --space-10: 2.5rem;   /* 40px */
-  --space-12: 3rem;     /* 48px */
-  --space-16: 4rem;     /* 64px */
-  --space-20: 5rem;     /* 80px */
-  --space-24: 6rem;     /* 96px */
-  --space-32: 8rem;     /* 128px */
+     -------------------------------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
 
-  --container-max: 82.5rem;     /* 1320px editorial wide max */
-  --container-reading: 48rem;   /* 768px long-form max */
+  --container-max: 82.5rem;
+  --container-reading: 48rem;
   --gutter-inline: clamp(1rem, 4vw, 3rem);
 
-  --target-size-min: 24px;      /* WCAG 2.5.8 baseline; bumped to 44px on coarse pointer */
-  --target-size-touch: 44px;    /* Primary CTA & touch control minimum */
-  --header-height: 4.5rem;      /* 72px compact sticky header */
+  --target-size-min: 24px;
+  --target-size-touch: 44px;
+  --header-height: 4.5rem;
 
-  /* =========================================================
-     4. BORDER RADII & BORDERS
-     ========================================================= */
-  --radius-sm: 0.25rem;   /* 4px badges */
-  --radius-md: 0.5rem;    /* 8px buttons & inputs */
-  --radius-lg: 0.75rem;   /* 12px cards & specimens */
-  --radius-xl: 1rem;      /* 16px feature containers & dialogs */
-  --radius-pill: 9999px;  /* Filter chips */
+  /* --------------------------------------------------------------------------
+     4. BORDER RADII, BORDERS, ELEVATION & MOTION
+     -------------------------------------------------------------------------- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-pill: 9999px;
 
   --border-width-hairline: 1px;
   --border-width-accent: 2px;
   --border-width-focus: 3px;
 
-  /* =========================================================
-     5. ELEVATION / SHADOWS (Restrained Paper Shadows)
-     ========================================================= */
   --shadow-none: none;
-  --shadow-card: 0 2px 8px rgb(23 32 51 / 0.04);
-  --shadow-card-hover: 0 12px 28px rgb(23 32 51 / 0.08);
-  --shadow-drawer: 0 20px 48px rgb(23 32 51 / 0.18);
+  --shadow-card: 0 2px 10px rgb(37 29 32 / 0.05);
+  --shadow-card-hover: 0 12px 28px rgb(37 29 32 / 0.09);
+  --shadow-drawer: 0 20px 48px rgb(37 29 32 / 0.18);
 
-  /* =========================================================
-     6. MOTION & Z-INDEX LAYERS
-     ========================================================= */
   --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --transition-base: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
 
@@ -136,22 +123,3 @@
   --z-modal: 80;
 }
 ```
-
----
-
-## 2. Breakpoints & Adaptive Media Rules
-
-| Token / Breakpoint | Viewport Width | Target Device Class |
-|---|---|---|
-| Base (Mobile-First) | `320px – 430px` | Small & standard phones (`320`, `375`, `390`, `430`) |
-| `sm` | `>= 40rem` (`640px`) | Large phones landscape / phablets |
-| `md` | `>= 48rem` (`768px`) | Tablets portrait (`768px`) |
-| `lg` | `>= 64rem` (`1024px`) | Tablets landscape / small laptops (`1024px`) |
-| `xl` | `>= 80rem` (`1280px`) | Laptops (`1280px–1440px`) |
-| `2xl` | `>= 100rem` (`1600px`) | Wide & Ultrawide Desktops (`1600px–2560px+`, max content stays centered at `1320px`) |
-
-### Mandatory Interaction & Preference Rules (`src/styles/globals.css`)
-- `@media (pointer: coarse)` sets `--target-size-min: 44px`.
-- `@media (prefers-reduced-motion: reduce)` eliminates non-essential transitions and view transitions.
-- `@media (forced-colors: active)` restores `CanvasText` / `Highlight` outlines on interactive buttons, tabs, and badges.
-- `html { scroll-padding-top: calc(var(--header-height) + 1rem); }` prevents sticky header focus overlap (WCAG 2.4.11).

@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { initialCatalogueRecords } from "@/data/catalogue";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.siteUrl;
-  const lastModified = new Date("2026-12-07T00:00:00.000Z");
+  const lastModified = new Date("2026-12-08T00:00:00.000Z");
 
   const coreRoutes: Array<{
     path: string;
@@ -11,22 +12,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: number;
   }> = [
     { path: "", changeFrequency: "weekly", priority: 1.0 },
-    { path: "/library", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/catalogue", changeFrequency: "weekly", priority: 0.8 },
     { path: "/about", changeFrequency: "monthly", priority: 0.7 },
-    { path: "/faq", changeFrequency: "monthly", priority: 0.7 },
+    { path: "/help", changeFrequency: "monthly", priority: 0.7 },
     { path: "/contact", changeFrequency: "monthly", priority: 0.6 },
-    { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
     { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
+    { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
     { path: "/refund-policy", changeFrequency: "yearly", priority: 0.3 },
-    { path: "/delivery-policy", changeFrequency: "yearly", priority: 0.3 },
-    { path: "/copyright", changeFrequency: "monthly", priority: 0.4 },
+    { path: "/legal-notices", changeFrequency: "monthly", priority: 0.5 },
   ];
 
-  return coreRoutes.map((route) => ({
-    url: `${baseUrl}${route.path || "/"}`,
+  const detailRoutes = initialCatalogueRecords.map((item) => ({
+    url: `${baseUrl}/catalogue/${item.slug}`,
     lastModified,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
+    changeFrequency: "weekly" as const,
+    priority: 0.6,
   }));
-}
 
+  return [
+    ...coreRoutes.map((route) => ({
+      url: `${baseUrl}${route.path || "/"}`,
+      lastModified,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+    })),
+    ...detailRoutes,
+  ];
+}

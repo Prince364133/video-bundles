@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#8F1D22" />
-  <rect x="6" y="6" width="52" height="52" rx="10" stroke="#FDE2B8" stroke-opacity="0.55" stroke-width="1.75" />
+  <rect width="64" height="64" rx="14" fill="#A30F2D" />
+  <rect x="6" y="6" width="52" height="52" rx="10" stroke="#FFF7F7" stroke-opacity="0.45" stroke-width="1.75" />
   <text
     x="32"
-    y="38"
+    y="39"
     text-anchor="middle"
     fill="#FFFFFF"
     font-family="Georgia, 'Times New Roman', serif"
@@ -11,7 +11,7 @@
     font-weight="700"
     letter-spacing="-1"
   >
-    BY
+    CR
   </text>
-  <line x1="20" y1="45" x2="44" y2="45" stroke="#FDE2B8" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="20" y1="46" x2="44" y2="46" stroke="#FFE4E8" stroke-width="2.2" stroke-linecap="round" />
 </svg>

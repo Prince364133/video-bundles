@@ -13,7 +13,7 @@ export function ContactFormFromParams() {
   const rawReason = searchParams.get("reason") ?? "";
   const resolvedReason: InquiryReasonId = VALID_REASONS.has(rawReason)
     ? (rawReason as InquiryReasonId)
-    : "launch-updates";
+    : "general";
 
   return <ContactForm defaultReason={resolvedReason} pageSource="/contact" />;
 }

@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export type SectionSurface = "canvas" | "subtle" | "card" | "forest";
+export type SectionSurface = "canvas" | "blush" | "subtle" | "card" | "crimson" | "wine";
 
 const surfaceStyles: Record<SectionSurface, string> = {
   canvas: "bg-[var(--color-bg-canvas)] text-[var(--color-ink-primary)]",
-  subtle: "bg-[var(--color-bg-subtle)] text-[var(--color-ink-primary)]",
+  blush: "bg-[var(--color-bg-blush)] text-[var(--color-ink-primary)]",
+  subtle: "bg-[var(--color-bg-blush)] text-[var(--color-ink-primary)]",
   card: "bg-[var(--color-surface-card)] text-[var(--color-ink-primary)]",
-  forest: "bg-[var(--color-brand-primary)] text-[var(--color-ink-inverse-warm)]",
+  crimson: "bg-[var(--color-brand-primary)] text-[var(--color-ink-inverse)]",
+  wine: "bg-[var(--color-brand-wine)] text-[var(--color-ink-inverse-blush)]",
 };
 
 export interface SectionWrapperProps {
@@ -22,7 +24,7 @@ export interface SectionWrapperProps {
 const spacingStyles = {
   compact: "py-8 sm:py-12",
   default: "py-10 sm:py-16",
-  spacious: "pt-5 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20",
+  spacious: "pt-6 pb-12 sm:pt-9 sm:pb-16 lg:pt-11 lg:pb-20",
 };
 
 export function SectionWrapper({

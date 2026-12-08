@@ -58,13 +58,11 @@ export function formatContactSubject(
   subjectLabel: string,
   fullName: string,
 ): string {
-  return `[Better You Library] ${subjectLabel.trim()} — ${fullName.trim()}`;
+  return `[Crimson Romance] ${subjectLabel.trim()} — ${fullName.trim()}`;
 }
 
 /**
- * Builds an RFC-safe Gmail Web Compose URL:
- * https://mail.google.com/mail/?view=cm&fs=1&to=...&su=...&body=...
- * Explicitly uses encodeURIComponent so spaces encode as %20 cleanly.
+ * Builds an RFC-safe Gmail Web Compose URL using percent encoding (%20 spaces).
  */
 export function buildGmailComposeUrl({
   to,
@@ -83,7 +81,6 @@ export function buildGmailComposeUrl({
     return { url: fullUrl, truncated: false };
   }
 
-  // Conservatively binary-search a safe UTF-8 slice length so URL limits are respected cleanly
   let low = 0;
   let high = cleanBody.length;
   let bestBody = "";

@@ -3,50 +3,51 @@ import { LegalDocumentShell } from "@/components/legal/LegalDocumentShell";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Privacy Policy (Draft)",
+  title: "Privacy Policy (Legal Review Placeholder)",
   description:
-    "Pre-launch draft Privacy Policy explaining contact submission handling, 180 Pay payment data boundaries, and minimal browser storage.",
+    "Pre-approval Privacy Policy placeholder detailing data minimisation, session security, and pending legal counsel review.",
   path: "/privacy",
 });
 
 export default function PrivacyPage() {
   return (
     <LegalDocumentShell
-      title="Privacy Policy (Draft)"
+      title="Privacy Policy (Placeholder for Legal Review)"
       breadcrumbLabel="Privacy Policy (Draft)"
       path="/privacy"
-      lastUpdatedLabel="2026-12-07"
-      summary="Pre-launch draft documenting what contact and checkout data is collected, how lead intake is handled, and how privacy requests work."
+      lastUpdatedLabel="2026-12-08"
+      summary="Placeholder notice prepared for legal review outlining minimal data collection during the non-transactional preview."
       missingOwnerInputs={[
-        "[MISSING_OWNER_INPUT: Data protection contact email & analytics tool confirmation (none enabled in MVP build)]",
-        "[MISSING_OWNER_INPUT: Exact retention window for 180 Traffic Director form submissions]",
+        "[MISSING_OWNER_INPUT: Confirmed Data Protection / Grievance Officer name & monitored contact email]",
+        "[MISSING_OWNER_INPUT: Counsel-approved retention schedule for inquiry & legal notice logs]",
+        "[MISSING_OWNER_INPUT: Confirmed data residency & third-party processor disclosures]",
       ]}
       sections={[
         {
-          id: "data-collected",
-          heading: "1. Minimal Information Collection",
+          id: "data-minimisation",
+          heading: "1. Data Minimisation in Preview Mode",
           paragraphs: [
-            "Browsing our catalog pages (/library, /about, /faq) does not require an account or third-party ad tracking scripts in this build.",
-            "When you submit a contact or launch-update inquiry, we collect only the name, email address, optional phone number, inquiry category, and message you enter.",
+            "Browsing public preview pages requires no user registration and loads zero third-party advertising pixels or behavioral trackers.",
+            "When you submit an inquiry (/contact) or legal removal request (/legal-notices), only the contact fields and explanation you provide are processed.",
           ],
         },
         {
-          id: "third-party-processors",
-          heading: "2. Form Intake & Payment Processors",
+          id: "identity-protection",
+          heading: "2. Restricted Compliance Records",
           paragraphs: [
-            "Contact and launch-update submissions are relayed server-side to our lead intake system (180 Traffic Director) and, when triggered via Gmail Compose, open directly in your own authenticated Gmail client.",
-            "When live checkout opens, payment card details are handled directly by 180 Pay rather than stored on our storefront servers.",
+            "Sensitive identity or performer verification documents are never stored in public web folders and must not be submitted through public contact forms.",
+            "Administrative audit logs record governance actions while stripping passwords, session tokens, and confidential secrets.",
           ],
         },
         {
-          id: "your-rights",
-          heading: "3. Deletion & Opt-Out Requests",
+          id: "cookies-and-rights",
+          heading: "3. Session Cookies & Deletion Requests",
           paragraphs: [
-            "You may request correction or deletion of inquiry records by writing to our confirmed customer support email once published on this page and /contact.",
+            "Strictly necessary HttpOnly session cookies are used solely for authenticated administrative governance routes (/admin). Public visitors receive no tracking cookies.",
+            "Correction or deletion inquiries may be submitted via /contact or /legal-notices pending final published grievance contact details.",
           ],
         },
       ]}
     />
   );
 }
-

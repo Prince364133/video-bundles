@@ -1,8 +1,8 @@
 {
-  "name": "the-better-you-library",
-  "version": "0.1.0",
+  "name": "crimson-romance-preview",
+  "version": "0.2.0",
   "private": true,
-  "description": "The Better You Library — Curated Personal-Growth Digital Library Storefront",
+  "description": "Crimson Romance — Non-Transactional Editorial Platform Preview & Compliance Governance",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",

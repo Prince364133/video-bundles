@@ -1,6 +1,6 @@
 /**
- * Centralized brand, navigation, contact, and integration boundary configuration.
- * Never hardcode guessed owner details or private secrets in client code.
+ * Centralized brand, navigation, contact, and compliance boundary configuration
+ * for the Crimson Romance non-transactional platform preview.
  */
 
 export interface NavItem {
@@ -19,24 +19,19 @@ function cleanEnv(value: string | undefined): string {
 
 const rawSupportEmail = cleanEnv(process.env.NEXT_PUBLIC_SUPPORT_EMAIL);
 const rawSiteUrl = cleanEnv(process.env.NEXT_PUBLIC_SITE_URL) || "http://localhost:3000";
-const rawCheckoutFlag = cleanEnv(process.env.NEXT_PUBLIC_CHECKOUT_ENABLED) || "false";
-const rawOneEightyClientId = cleanEnv(process.env.NEXT_PUBLIC_180_CLIENT_ID);
 
 export const siteConfig = {
-  brandName: "The Better You Library",
-  shortBrandName: "Better You Library",
-  productTitle: "The Better You Library — All 33 Curated Ebooks",
-  tagline: "A better life begins with a better read.",
-  secondaryTagline: "15 iconic reads. 14 overlooked discoveries. One library.",
-  hook: "Some books entertain you. Others change the questions you ask.",
+  brandName: "Crimson Romance",
+  brandNotice: "Proposed working brand identity (not a cleared trademark)",
+  shortBrandName: "Crimson Romance",
+  tagline: "Stories that bring people closer.",
   description:
-    "A thoughtfully curated personal-growth digital library pairing foundational favorites with overlooked classics across six reading themes, prepared for PDF and EPUB reading.",
+    "A thoughtfully curated destination for romance, connection and meaningful experiences.",
+  previewStatusLabel: "Platform Preview — Under Legal, Rights & Provider Review",
   siteUrl: rawSiteUrl.replace(/\/+$/, ""),
   locale: "en_IN",
   language: "en-IN",
-  targetCurrency: "INR" as const,
   operatorLocation: "India",
-  targetMarket: "India & Bilingual English/Hindi",
 
   /**
    * Owner input guard: never fabricate or guess a support email address.
@@ -45,53 +40,59 @@ export const siteConfig = {
   isSupportEmailConfigured: rawSupportEmail.length > 0,
 
   /**
-   * Unconfirmed owner legal identity fields from DATA.md Section 10.
+   * Unconfirmed owner legal identity fields requiring formal confirmation before launch.
    */
   legalEntityName: null as string | null,
   businessAddress: null as string | null,
+  grievanceOfficerName: null as string | null,
   domainConfirmed: false,
 
   /**
-   * Integration boundary flags (never enable live checkout without rights + Drive + 180 Pay checks).
+   * Commerce, payment processing, and explicit-video publishing remain strictly disabled
+   * pending written legal counsel, distribution-rights, and provider approvals.
    */
-  checkoutEnvFlagEnabled: rawCheckoutFlag === "true",
-  oneEightyClientId: rawOneEightyClientId,
-  paymentProviderName: "180 Pay",
+  commerceEnabled: false as const,
+  explicitPublishingEnabled: false as const,
   leadCaptureProviderName: "180 Traffic Director",
 
-  primaryNav: [{ label: "Library", href: "/library" }] satisfies readonly NavItem[],
+  primaryNav: [
+    { label: "Home", href: "/" },
+    { label: "Catalogue", href: "/catalogue" },
+    { label: "About", href: "/about" },
+    { label: "Help Centre", href: "/help" },
+    { label: "Contact", href: "/contact" },
+    { label: "Legal Notices", href: "/legal-notices" },
+  ] satisfies readonly NavItem[],
 
-  headerCta: {
-    label: "Buy All 33 — ₹199",
-    href: "/library",
-  },
+  adminNavEntry: {
+    label: "Admin Review",
+    href: "/admin",
+  } satisfies NavItem,
 
   footerColumns: [
     {
-      heading: "Library",
+      heading: "Platform Preview",
       links: [
-        { label: "Browse All 33 Ebooks", href: "/library" },
-        { label: "The Iconic 15", href: "/library?collection=iconic-15" },
-        { label: "The Hidden Shelf", href: "/library?collection=hidden-shelf" },
-        { label: "Classic Mind & Wealth", href: "/library?collection=pd-candidate" },
+        { label: "Home", href: "/" },
+        { label: "Catalogue Shell", href: "/catalogue" },
+        { label: "About & Standards", href: "/about" },
+        { label: "Catalogue Governance", href: "/admin" },
       ],
     },
     {
-      heading: "Reader Guide",
+      heading: "Support & Reporting",
       links: [
-        { label: "Curation Philosophy", href: "/about" },
-        { label: "Frequently Asked Questions", href: "/faq" },
-        { label: "Contact & Author Licensing", href: "/contact" },
+        { label: "Help Centre", href: "/help" },
+        { label: "Contact & Enquiries", href: "/contact" },
+        { label: "Legal & Removal Requests", href: "/legal-notices" },
       ],
     },
     {
-      heading: "Policies (Draft)",
+      heading: "Policies (Legal Review)",
       links: [
-        { label: "Terms of Service", href: "/terms" },
-        { label: "Privacy Policy", href: "/privacy" },
-        { label: "Refund Policy", href: "/refund-policy" },
-        { label: "Digital Delivery Policy", href: "/delivery-policy" },
-        { label: "Copyright & Takedown", href: "/copyright" },
+        { label: "Privacy Policy (Draft)", href: "/privacy" },
+        { label: "Terms of Use (Draft)", href: "/terms" },
+        { label: "Refund Policy (Draft)", href: "/refund-policy" },
       ],
     },
   ] satisfies readonly FooterColumn[],

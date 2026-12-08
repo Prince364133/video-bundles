@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" role="img" aria-label="Warm evening courtyard illuminated by lanterns and crimson garden blooms">
+  <defs>
+    <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#251D20" />
+      <stop offset="55%" stop-color="#4A1724" />
+      <stop offset="100%" stop-color="#7A0B22" />
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7F7" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#FFD4DC" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#D92745" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="stoneWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7F7" />
+      <stop offset="100%" stop-color="#F6E8EA" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#duskSky)" />
+
+  <!-- Architectural courtyard archways -->
+  <path d="M0 330 H800 V600 H0 Z" fill="#FFF7F7" />
+  <path d="M90 600 V240 C90 140 250 140 250 240 V600 Z" fill="#5E091A" opacity="0.12" />
+  <path d="M320 600 V210 C320 105 480 105 480 210 V600 Z" fill="#5E091A" opacity="0.16" />
+  <path d="M550 600 V240 C550 140 710 140 710 240 V600 Z" fill="#5E091A" opacity="0.12" />
+
+  <!-- Courtyard stone wall & balustrade -->
+  <rect x="0" y="390" width="800" height="210" fill="url(#stoneWall)" />
+  <line x1="0" y1="390" x2="800" y2="390" stroke="#A30F2D" stroke-opacity="0.22" stroke-width="2" />
+  <path d="M240 600 L355 410 H445 L560 600 Z" fill="#FDECEE" />
+
+  <!-- Warm glowing lanterns -->
+  <circle cx="170" cy="315" r="78" fill="url(#lanternGlow)" />
+  <circle cx="400" cy="285" r="95" fill="url(#lanternGlow)" />
+  <circle cx="630" cy="315" r="78" fill="url(#lanternGlow)" />
+
+  <!-- Left lantern -->
+  <line x1="170" y1="160" x2="170" y2="275" stroke="#FFF7F7" stroke-opacity="0.45" stroke-width="2" />
+  <rect x="148" y="275" width="44" height="68" rx="8" fill="#FFF7F7" stroke="#A30F2D" stroke-width="2.5" />
+  <ellipse cx="170" cy="309" rx="10" ry="18" fill="#D92745" opacity="0.7" />
+  <ellipse cx="170" cy="311" rx="5" ry="10" fill="#FFF7F7" />
+
+  <!-- Center lantern -->
+  <line x1="400" y1="125" x2="400" y2="240" stroke="#FFF7F7" stroke-opacity="0.55" stroke-width="2" />
+  <rect x="374" y="240" width="52" height="82" rx="10" fill="#FFFFFF" stroke="#A30F2D" stroke-width="3" />
+  <ellipse cx="400" cy="281" rx="12" ry="22" fill="#D92745" opacity="0.75" />
+  <ellipse cx="400" cy="284" rx="6" ry="12" fill="#FFF7F7" />
+
+  <!-- Right lantern -->
+  <line x1="630" y1="160" x2="630" y2="275" stroke="#FFF7F7" stroke-opacity="0.45" stroke-width="2" />
+  <rect x="608" y="275" width="44" height="68" rx="8" fill="#FFF7F7" stroke="#A30F2D" stroke-width="2.5" />
+  <ellipse cx="630" cy="309" rx="10" ry="18" fill="#D92745" opacity="0.7" />
+  <ellipse cx="630" cy="311" rx="5" ry="10" fill="#FFF7F7" />
+
+  <!-- Planters with crimson botanical blooms -->
+  <rect x="115" y="435" width="90" height="58" rx="6" fill="#FFFFFF" stroke="#E8CDD2" stroke-width="2" />
+  <circle cx="145" cy="422" r="14" fill="#A30F2D" />
+  <circle cx="168" cy="414" r="16" fill="#D92745" />
+  <circle cx="185" cy="425" r="12" fill="#7A0B22" />
+
+  <rect x="595" y="435" width="90" height="58" rx="6" fill="#FFFFFF" stroke="#E8CDD2" stroke-width="2" />
+  <circle cx="622" cy="424" r="13" fill="#7A0B22" />
+  <circle cx="642" cy="414" r="16" fill="#A30F2D" />
+  <circle cx="662" cy="424" r="13" fill="#D92745" />
+</svg>

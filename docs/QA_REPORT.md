@@ -1,100 +1,80 @@
-# QA_REPORT.md — Phase 5 Multi-Device, Accessibility, Performance & SEO Verification
-## Project: The Better You Library
+# QA_REPORT.md — Phase 7 Quality Assurance & Verification Report
 
-**QA Date:** December 7, 2026  
-**Target Environment:** Local Production Server (`npx next start -H 127.0.0.1 -p 3100`) & Headless Chromium (`@playwright/test@1.65.2`, `@axe-core/playwright@4.14.1`)
-
----
-
-## 1. Static & Automated Test Suite Summary
-
-All static checks, Vitest suites, Next.js production builds, and Playwright E2E suites ran **after final code and style edits**:
-
-| Gate | Command | Result | Exact Coverage |
-|---|---|---|---|
-| **Type Generation** | `npx next typegen` | **PASS (Exit 0)** | Generated clean App Router route types |
-| **ESLint** | `npm run lint` (`eslint .`) | **PASS (Exit 0)** | Zero errors, zero warnings across `src/` & `tests/` |
-| **TypeScript** | `npm run type-check` (`tsc --noEmit`) | **PASS (Exit 0)** | Zero type errors under `strict: true` |
-| **Unit & Component Tests** | `npm run test` (`vitest run`) | **PASS (`9 passed`, `38 passed`, `12.64s`)** | 5 unit files (`gmail-and-validation`, `rights-guard`, `catalog`, `seo`, `server-integrations`) + 4 RTL integration files (`shell-primitives`, `pages-smoke`, `library-explorer`, `contact-form`; `jsdom` with mocked network/clipboard/`server-only` boundary; informational Vite CJS warning noted on `vitest.config.ts`) |
-| **Production Build** | `npm run build` (`next build`) | **PASS (Exit 0)** | Turbopack compiled in `1863ms`; TS `4.8s`; 18 static/SSG routes + 5 dynamic SSR/API routes (`/library`, `/api/checkout/session`, `/api/delivery`, `/api/leads`, `/api/webhooks/180`) |
-| **Headless Browser QA** | `npm run test:e2e` (`playwright test`) | **PASS (`7 passed`, `32.1s`)** | Real Chromium execution against `next start` across all 8 viewports, `@axe-core`, keyboard nav, SEO endpoints, and Web Vitals |
+**QA Date:** 2026-12-08  
+**Branch:** `feat/romantic-platform-transformation`  
+**Build Under Test:** `crimson-romance-preview@0.2.0` (`next build` — Next.js `16.5.1` Turbopack)
 
 ---
 
-## 2. Defects Discovered During Live Browser QA & Verified Fixes
+## 1. Automated Verification Summary (Post-Final Edit)
 
-Headless Chromium and `@axe-core/playwright` uncovered **four genuine UI/SEO/CWV defects** and one test selector adjustment during Initial QA Run (`task-592`), all resolved and re-verified (`task-625`):
-
-1. **Tailwind v4 `@layer base` Cascade Color-Contrast Defect (`1.46:1` on Dark Forest Headings):**
-   - *Finding:* `@axe-core` flagged `<h2 class="... text-[var(--color-ink-inverse)]">` inside `HiddenShelfShowcaseSection` and Closing CTA (`1.46:1`, foreground `#172033` on `#1B4332`) because unlayered base heading rules in `src/styles/globals.css` outranked Tailwind utility classes (`@layer utilities`).
-   - *Fix:* Moved base element typography, color, outline, and control reset rules into `@layer base { ... }` inside [src/styles/globals.css](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/src/styles/globals.css). Re-verified contrast passes `11.08:1` (`0` Axe violations).
-2. **`320px` Horizontal Overflow (`518px` `scrollWidth`) & Keyboard-Inaccessible Scroll Regions:**
-   - *Finding:* `/bundle` measured `518px` width at `320px` viewport because the 12-col left grid track (`lg:col-span-7`) lacked `min-w-0` around the `overflow-x-auto` table wrapper; `@axe-core` also flagged `scrollable-region-focusable` on both comparison and device tables.
-   - *Fix:* Added `min-w-0` on grid track columns across [src/app/bundle/page.tsx](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/src/app/bundle/page.tsx), [src/app/page.tsx](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/src/app/page.tsx), [src/app/contact/page.tsx](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/src/app/contact/page.tsx), and [src/components/sections/HomeShowcaseSections.tsx](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/src/components/sections/HomeShowcaseSections.tsx), plus `tabIndex={0} role="region" aria-label="..."` on wide table containers. Re-verified zero overflow down to `320px`.
-3. **`CLS = 0.28` on `/library` Caused by Client `<Suspense>` Fallback Swap:**
-   - *Finding:* Calling `useSearchParams()` inside `LibraryExplorer` deferred rendering the 33 book cards behind a 52px `<Suspense>` loading box during initial hydration, creating a `0.28` layout shift once mounted.
-   - *Fix:* Resolved query parameters (`collection`, `category`, `rights`, `q`) directly on the server in [src/app/library/page.tsx](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/src/app/library/page.tsx) and passed them as initial props to [src/components/library/LibraryExplorer.tsx](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/src/components/library/LibraryExplorer.tsx). Real Chromium `CLS` dropped from **`0.28` to `0`**.
-4. **Missing Explicit `og:image` / `twitter:image` Meta Tags:**
-   - *Finding:* Custom `openGraph` object in `buildPageMetadata` omitted `images`, suppressing `<meta property="og:image">` on routes.
-   - *Fix:* Added explicit `/opengraph-image` (`1200×630`) entries in [src/lib/seo.ts](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/src/lib/seo.ts).
-5. **Strict-Mode Locator Refinement & Proxy Bypass in Local Playwright Config:**
-   - Updated [tests/e2e/flows-and-seo.spec.ts](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/tests/e2e/flows-and-seo.spec.ts) (`Edition: George Long`) and isolated `127.0.0.1:3100` (`--no-proxy-server`) inside [playwright.config.ts](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/playwright.config.ts) so sandbox `HTTP_PROXY` variables do not interfere with local test healthchecks.
+| Check | Command | Outcome | Notes |
+| --- | --- | --- | --- |
+| Security dependency audit | `npm audit` | **PASS** (`0` vulnerabilities) | Verified with proxy CA intact |
+| TypeScript static check | `npm run type-check` (`tsc --noEmit`) | **PASS** (`0` errors) | Strict mode |
+| ESLint check | `npm run lint` (`eslint .`) | **PASS** (`0` errors, `0` warnings) | Includes `@next/next` and React rules |
+| Unit & integration tests | `npm run test` (`vitest run`) | **PASS** (`9` files, `33` tests passed in `13.29s`) | Auth, RBAC, governance, validation, UI & routes |
+| Production build | `npm run build` (`next build`) | **PASS** (`0` errors, `0` warnings) | `19` static outputs + API routes + `ƒ Proxy` |
+| Playwright E2E suite | `npm run test:e2e -- --reporter=list` | **PASS** (`6 passed` in `1.6m`) | Responsive, `@axe-core`, keyboard, RBAC, SEO, Web Vitals |
 
 ---
 
-## 3. Multi-Device Responsive & Console Matrix (All 8 Required Widths)
+## 2. Unit & Integration Test Breakdown (`vitest run`)
 
-Verified in headless Chromium (`tests/e2e/responsive-and-a11y.spec.ts`) across `/`, `/library`, `/bundle`, `/contact`:
-
-| Viewport Width | Category | Horizontal Overflow (`scrollWidth <= clientWidth`) | Console / Page Errors | Webfont Load | Verdict |
-|---|---|---|---|---|---|
-| **`320px`** | Compact Mobile | Zero (`scrollWidth <= 320`) | `0` errors | `loaded` | **PASS** |
-| **`375px`** | Standard Mobile | Zero (`scrollWidth <= 375`) | `0` errors | `loaded` | **PASS** |
-| **`430px`** | Large Mobile | Zero (`scrollWidth <= 430`) | `0` errors | `loaded` | **PASS** |
-| **`768px`** | Portrait Tablet | Zero (`scrollWidth <= 768`) | `0` errors | `loaded` | **PASS** |
-| **`1024px`** | Landscape Tablet / Compact Desktop | Zero (`scrollWidth <= 1024`) | `0` errors | `loaded` | **PASS** |
-| **`1280px`** | Standard Laptop | Zero (`scrollWidth <= 1280`) | `0` errors | `loaded` | **PASS** |
-| **`1440px`** | Desktop Display | Zero (`scrollWidth <= 1440`) | `0` errors | `loaded` | **PASS** |
-| **`1920px`** | Wide Desktop Monitor | Zero (`scrollWidth <= 1920`) | `0` errors | `loaded` | **PASS** |
-
----
-
-## 4. Automated WCAG 2.2 AA Accessibility & Keyboard Verification
-
-- **Engine:** `@axe-core/playwright@4.14.1` running rule tags `["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]`.
-- **Viewports Scanned:** `375px` (mobile) and `1280px` (desktop).
-- **Routes Audited (16 scans total):** `/`, `/library`, `/bundle`, `/about`, `/faq`, `/contact`, `/terms`, `/copyright`.
-- **Violations Reported:** **`0`** across all 16 scans (`results.violations = []`).
-- **Keyboard Flow Verified (`375×812`):** `Tab` highlights `Skip to main content`, `Enter` focuses `<main id="main-content">`, `Open navigation menu` opens native `<dialog aria-label="Mobile navigation">`, `Escape` dismisses drawer cleanly, WAI-ARIA `tablist` switches collections on `/library`.
+| Suite | Tests | Scope Covered |
+| --- | --- | --- |
+| `tests/unit/catalogue-governance.test.ts` | 5 passed | Default `DRAFT` + `ACTIVE`, mandatory 7-check non-bypassable `APPROVED` guard, allowed state machine transitions, demotion behavior |
+| `tests/unit/seo.test.ts` | 4 passed | Metadata generation, Open Graph defaults, JSON-LD safe `<` escaping (`\u003c`), non-transactional structured data |
+| `tests/unit/gmail-and-validation.test.ts` | 5 passed | Contact/lead/legal-report schema validation, Gmail Compose URL builder, popup fallback boundaries |
+| `tests/unit/auth-and-security.test.ts` | 4 passed | `scrypt` password hashing + constant-time verification, HMAC session tampering rejection, session revocation, audit redaction, rate limiter |
+| `tests/unit/api-routes.test.ts` | 3 passed | RBAC (`VIEWER`, `CATALOGUE_EDITOR`, `LEGAL_REVIEWER`, `ADMIN`), `/api/admin/catalogue` transitions, `/api/admin/documents`, `/api/legal-reports`, `503` on locked commerce routes |
+| `tests/integration/pages-smoke.test.tsx` | 3 passed | Homepage copy, preview notice, zero `₹149`/`₹199`/ebook claims, About/Help/Contact/CheckoutSuccess, Legal placeholders (`[MISSING_OWNER_INPUT]`) |
+| `tests/integration/shell-primitives.test.tsx` | 5 passed | `Button`/`ButtonLink`, `SkipToContent`, `Header` + `MobileNavDrawer`, persistent `Footer`, zero purchase CTAs |
+| `tests/integration/catalogue-explorer.test.tsx` | 1 passed | Category/search filtering on safe placeholder items and empty-state reset |
+| `tests/integration/contact-form.test.tsx` | 3 passed | Inline validation + focus management, Gmail Compose launch, popup-blocked clipboard fallback |
 
 ---
 
-## 5. Observed Core Web Vitals & Technical SEO Telemetry
+## 3. End-to-End Browser Verification (`playwright test`)
 
-Measured in headless Chromium via `PerformanceObserver` (`tests/e2e/flows-and-seo.spec.ts`):
+### 3.1 Multi-Viewport Responsive, Broken-Asset & Console Health
+- **Tested widths (8):** `320px`, `375px`, `430px`, `768px`, `1024px`, `1280px`, `1440px`, `1920px`
+- **Tested routes (6):** `/`, `/catalogue`, `/about`, `/help`, `/contact`, `/legal-notices` (`48` viewport × route checks)
+- **Assertions:**
+  - `scrollWidth <= clientWidth` (zero horizontal overflow across all `48` combinations)
+  - Single `<h1>` landmark on every route
+  - Zero broken images (`naturalWidth > 0`) and `document.fonts.status === "loaded"`
+  - Zero uncaught `pageerror`, zero `console.error`, zero unexpected HTTP `>= 400` responses
+- **Generated Verification Screenshots:**
+  - `docs/screenshots/home-320.png`
+  - `docs/screenshots/home-1440.png`
+  - `docs/screenshots/catalogue-375.png`
+  - `docs/screenshots/catalogue-1280.png`
+  - `docs/screenshots/about-1280.png`
+  - `docs/screenshots/contact-768.png`
 
-| Route | TTFB | FCP | LCP | CLS | Budget Verdict |
-|---|---|---|---|---|---|
-| `/` (Home) | `28 ms` | `944 ms` | `944 ms` | **`0`** | **PASS** (`CLS < 0.1`, `LCP < 2500ms`) |
-| `/library` | `172 ms` | `436 ms` | `436 ms` | **`0`** | **PASS** (`CLS < 0.1`, `LCP < 2500ms`) |
+### 3.2 Accessibility (`@axe-core/playwright` + Keyboard)
+- **Automated Axe Audits (`22` scans):** Ran tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` across all `11` core routes (`/`, `/catalogue`, `/catalogue/letters-across-the-courtyard`, `/about`, `/help`, `/contact`, `/privacy`, `/terms`, `/refund-policy`, `/legal-notices`, `/admin/login`) at `375px` mobile and `1280px` desktop: **`0` violations**.
+- **Keyboard & Drawer Navigation (`375px`):** Verified `Tab` focuses `SkipToContent`, `Enter` moves focus to `#main-content`, mobile drawer button opens accessible `<dialog>` (`Mobile navigation`), `Escape` closes the drawer, and persistent `<footer>` renders cleanly.
 
-### Technical SEO Endpoint Checks (Live HTTP `200`/`404`)
-- Single semantic `<h1>`, non-empty `<title>`, `<meta name="description">`, `<link rel="canonical">`, `og:title`, `og:image` (`/opengraph-image`), `twitter:card` (`summary_large_image`), and valid `JSON.parse()` JSON-LD on `/`, `/library`, `/bundle`, `/about`, `/faq`, `/contact`.
-- `/checkout/success` verified serving `noindex, nofollow` + locked fulfillment notice (`503` on unapproved `/api/delivery` and `/api/checkout/session`, zero `drive.google.com` URLs).
-- `GET /sitemap.xml` (`200` XML, includes storefront & drafts, excludes `/checkout` & `/api`), `GET /robots.txt` (`200`, disallows `/api/` and `/checkout/`), `GET /opengraph-image` (`200` `image/png`), and `/missing-shelf-qa-test` (`404` branded recovery UI).
+### 3.3 Platform Safety, Governance RBAC & Locked Commerce
+- Confirmed `/` renders *"Stories that bring people closer."* and *"A thoughtfully curated destination for romance, connection and meaningful experiences."*, with zero `₹149`, `₹199`, `₹1,999`, `40+ video`, `drive.google.com`, `fbevents`, `180core`, or `pay.vaishora` references.
+- Confirmed `/catalogue` filters safely and navigates to `/catalogue/[slug]`, displaying **Media Playback Disabled** and **Commerce Placeholder — Purchasing Disabled**.
+- Confirmed `/legal-notices` records submissions via `POST /api/legal-reports`.
+- Confirmed `POST /api/checkout/session`, `POST /api/webhooks/180`, and `GET /api/delivery` fail closed with `503` and no `deliveryUrl`.
+- Confirmed unauthenticated `/api/admin/catalogue` returns `401` and `/admin` redirects to `/admin/login`.
+- Confirmed authenticated `ADMIN` login, default `DRAFT` record creation, server rejection of premature `DRAFT -> APPROVED` transition, audit trail visibility (`CATALOGUE_CREATE`, `CATALOGUE_TRANSITION_BLOCKED`), and sign-out session termination.
 
-### Note on Contact Form Pre-Launch Scope in E2E Build
-In the verified production build, `NEXT_PUBLIC_SUPPORT_EMAIL` remains blank (`[MISSING_OWNER_INPUT]`) as required until the owner confirms their monitored support inbox. Accordingly:
-- Live Chromium E2E confirmed empty-submit focus trap, inline validation alerts, valid submission readiness, and clipboard copy fallback availability (with background CRM sync unchecked during QA so owner CRM leads remain clean).
-- Automatic `window.open("https://mail.google.com/mail/...")`, popup-blocker alert detection, and `mailto:` URI generation remain verified via React Testing Library component integration tests (`tests/integration/contact-form.test.tsx`) and `src/lib/gmail.ts` unit tests until `NEXT_PUBLIC_SUPPORT_EMAIL` is populated for Phase 6 handover.
+### 3.4 Technical SEO & Measured Core Web Vitals (Local Production Server)
+- `/sitemap.xml`: `200 OK` (lists public preview routes; excludes `/admin`).
+- `/robots.txt`: `200 OK` (`Disallow: /api/`, `Disallow: /admin/`, `Disallow: /checkout/`).
+- `/opengraph-image`: `200 OK` (`image/png`).
+- `/missing-preview-route`: Custom `404` branded recovery page.
+- **Measured Chromium Web Vitals (`1280×900`):**
+  - `/`: `TTFB = 10ms`, `FCP = 224ms`, `LCP = 224ms`, `CLS = 0`
+  - `/catalogue`: `TTFB = 84ms`, `FCP = 268ms`, `LCP = 268ms`, `CLS = 0`
 
 ---
 
-## 6. Visual Verification Screenshot Evidence
-
-Visually inspected rendered screenshots across mobile, tablet, and desktop breakpoints:
-- [home-320.png](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/docs/screenshots/home-320.png) — 320px narrow mobile full-page verification (clean stack, zero clipping, contained horizontal table)
-- [home-1440.png](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/docs/screenshots/home-1440.png) — 1440px desktop editorial storefront full-page verification (Warm Ivory canvas, Forest Green showcase band, gold specimen trim, balanced 11-section rhythm)
-- [library-375.png](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/docs/screenshots/library-375.png) — 375px mobile Library Explorer verification (breadcrumbs, horizontal WAI-ARIA tabs, `44px+` touch controls)
-- [bundle-1280.png](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/docs/screenshots/bundle-1280.png) — 1280px desktop Bundle page verification (tier evaluation + Forest Green sticky fail-closed Release Status card)
-- [contact-768.png](file:///c:/Users/saavi/Desktop/Ebook%20selfhelp/docs/screenshots/contact-768.png) — 768px tablet Contact page verification (clean header alignment + drawer button + split guidance cards)
+## 4. Known Unresolved Business & Legal Dependencies
+Full compliance sign-offs (trademark clearance for *Crimson Romance*, corporate registration/contact identity, legal counsel review of draft policy templates, KYC/age-verification pipeline, written payment processor approval, and compliant adult/editorial media host approval) remain pending and are documented in [`docs/KNOWN_LIMITATIONS.md`](./KNOWN_LIMITATIONS.md). Commerce and explicit publishing stay strictly disabled until all external approvals exist in writing.

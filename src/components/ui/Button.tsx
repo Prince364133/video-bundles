@@ -2,18 +2,20 @@ import type { ComponentPropsWithRef } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "gold";
+type ButtonVariant = "primary" | "secondary" | "romance" | "ghost" | "inverse";
 type ButtonSize = "sm" | "md" | "lg";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
     "bg-[var(--color-brand-primary)] text-[var(--color-ink-inverse)] border border-transparent hover:bg-[var(--color-brand-primary-hover)] shadow-[var(--shadow-card)]",
   secondary:
-    "bg-[var(--color-surface-card)] text-[var(--color-ink-primary)] border border-[var(--color-border-control)] hover:bg-[var(--color-bg-subtle)]",
+    "bg-[var(--color-surface-card)] text-[var(--color-ink-primary)] border border-[var(--color-border-control)] hover:bg-[var(--color-bg-blush)] hover:border-[var(--color-brand-primary)]",
+  romance:
+    "bg-[var(--color-brand-secondary)] text-[var(--color-ink-inverse)] border border-transparent hover:bg-[var(--color-brand-primary)] shadow-[var(--shadow-card)]",
   ghost:
-    "bg-transparent text-[var(--color-ink-primary)] border border-transparent hover:bg-[var(--color-bg-subtle)]",
-  gold:
-    "bg-[var(--color-accent-gold-light)] text-[var(--color-ink-primary)] border border-transparent hover:bg-[#f7d29b]",
+    "bg-transparent text-[var(--color-ink-primary)] border border-transparent hover:bg-[var(--color-bg-blush)]",
+  inverse:
+    "bg-[var(--color-surface-card)] text-[var(--color-brand-primary)] border border-transparent hover:bg-[var(--color-bg-blush)] shadow-[var(--shadow-card)]",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

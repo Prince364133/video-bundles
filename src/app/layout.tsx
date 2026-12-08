@@ -1,18 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
-import Script from "next/script";
 import { siteConfig } from "@/config/site";
 import { SkipToContent } from "@/components/navigation/SkipToContent";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { HomeOnlyFooter } from "@/components/layout/HomeOnlyFooter";
-import { DirectCheckoutProvider } from "@/components/checkout/DirectCheckoutProvider";
-import { MetaPixel } from "@/components/analytics/MetaPixel";
-import {
-  META_PIXEL_INIT_SNIPPET,
-  META_PIXEL_NOSCRIPT_HTML,
-} from "@/lib/meta-pixel";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildOrganizationSchema } from "@/lib/seo";
 import "@/styles/globals.css";
@@ -66,7 +58,7 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.brandName} — Curated Personal-Growth Ebooks & Guides`,
+    default: `${siteConfig.brandName} — ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.brandName}`,
   },
   description: siteConfig.description,
@@ -87,31 +79,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className={`${newsreader.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{ __html: META_PIXEL_INIT_SNIPPET }}
-        />
-        <noscript
-          dangerouslySetInnerHTML={{ __html: META_PIXEL_NOSCRIPT_HTML }}
-        />
-      </head>
       <body className="flex min-h-[100dvh] flex-col bg-[var(--color-bg-canvas)] text-[var(--color-ink-primary)] antialiased">
         <JsonLd data={buildOrganizationSchema()} />
-        <DirectCheckoutProvider>
-          <SkipToContent />
-          <Header />
-          <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-            {children}
-          </main>
-          <HomeOnlyFooter>
-            <Footer />
-          </HomeOnlyFooter>
-        </DirectCheckoutProvider>
-        <Script
-          src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js"
-          strategy="afterInteractive"
-        />
-        <MetaPixel />
+        <SkipToContent />
+        <Header />
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

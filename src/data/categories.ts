@@ -1,106 +1,43 @@
-import type { CategoryRecord } from "@/types/library";
+import type { StoryCategory } from "@/types/catalogue";
 
 /**
- * Six structured personal-growth reading themes from DATA.md Section 3.
+ * Editorial story categories for the Crimson Romance non-transactional preview.
  */
-export const readingCategories: readonly CategoryRecord[] = [
+export const storyCategories: readonly StoryCategory[] = [
   {
-    id: "mindset-growth",
+    id: "romantic-narratives",
     order: 1,
-    name: "Mindset & Personal Growth",
-    shortName: "Mindset",
-    targetBookCount: 5,
+    name: "Romantic Short Stories",
+    shortName: "Short Stories",
     description:
-      "How beliefs, mental models, and deliberate self-reflection shape everyday resilience and long-term agency.",
-    topics: [
-      "Self-awareness",
-      "Personal development",
-      "Constructive framing",
-      "Self-confidence",
-      "Emotional resilience",
-    ],
+      "Tasteful, character-driven narratives exploring closeness, patience, and quiet emotional turning points.",
   },
   {
-    id: "productivity-discipline",
+    id: "meaningful-conversations",
     order: 2,
-    name: "Productivity & Discipline",
-    shortName: "Productivity",
-    targetBookCount: 5,
+    name: "Meaningful Conversations",
+    shortName: "Conversations",
     description:
-      "Practical systems for structuring your 24 hours, protecting attention, and turning intent into consistent habits.",
-    topics: [
-      "Habit building",
-      "Time management",
-      "Deep focus",
-      "Overcoming procrastination",
-      "Goal setting",
-    ],
+      "Guided prompts and reflective dialogues designed to help couples listen deeply and reconnect.",
   },
   {
-    id: "money-finance",
+    id: "date-night-experiences",
     order: 3,
-    name: "Money & Financial Literacy",
-    shortName: "Money",
-    targetBookCount: 5,
+    name: "Date-Night Experiences",
+    shortName: "Date Nights",
     description:
-      "Understanding saving behavior, disciplined personal finance, business judgment, and calm long-term thinking around money.",
-    topics: [
-      "Financial discipline",
-      "Saving habits",
-      "Budgeting",
-      "Investing fundamentals",
-      "Understanding wealth",
-    ],
+      "Calm, low-effort evening rituals—letters, shared dinners, and thoughtful atmosphere cues.",
   },
   {
-    id: "relationships-communication",
+    id: "relationship-craft",
     order: 4,
-    name: "Relationships & Communication",
-    shortName: "Relationships",
-    targetBookCount: 5,
+    name: "Relationship Craft",
+    shortName: "Relationship Craft",
     description:
-      "Listening clearly, understanding social dynamics, and recognizing blind spots in how people disagree and persuade.",
-    topics: [
-      "Clear communication",
-      "Understanding human motives",
-      "Social confidence",
-      "Relationship skills",
-      "Emotional intelligence",
-    ],
-  },
-  {
-    id: "career-success",
-    order: 5,
-    name: "Career & Success",
-    shortName: "Career",
-    targetBookCount: 5,
-    description:
-      "Decision quality, perseverance, leadership habits, and independent self-education across working life.",
-    topics: [
-      "Leadership",
-      "Entrepreneurship",
-      "Decision-making",
-      "Problem-solving",
-      "Professional growth",
-    ],
-  },
-  {
-    id: "mindfulness-wellbeing",
-    order: 6,
-    name: "Mindfulness & Wellbeing",
-    shortName: "Wellbeing",
-    targetBookCount: 4,
-    description:
-      "Quiet philosophical practices for inner steadiness, present-moment attention, gratitude, and sustainable pace.",
-    topics: [
-      "Mindfulness",
-      "Stress management",
-      "Gratitude",
-      "Work-life balance",
-    ],
+      "Evidence-informed communication essays on trust, healthy boundaries, and lasting warmth.",
   },
 ] as const;
 
-export function getCategoryById(id: string): CategoryRecord | undefined {
-  return readingCategories.find((category) => category.id === id);
+export function getStoryCategoryById(id: string): StoryCategory | undefined {
+  return storyCategories.find((category) => category.id === id);
 }

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { canActivateLiveCheckout } from "@/lib/rights-guard";
-import type { BookRecord, OfferTier } from "@/types/library";
 
 export interface PageMetadataInput {
   title: string;
@@ -104,8 +102,8 @@ export function buildCollectionPageSchema(
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `${siteConfig.brandName} — Catalog & Shortlist`,
-    url: `${siteConfig.siteUrl}/library`,
+    name: `${siteConfig.brandName} — Preview Catalogue Shell`,
+    url: `${siteConfig.siteUrl}/catalogue`,
     description,
     numberOfItems: itemCount,
     inLanguage: siteConfig.language,
@@ -134,43 +132,3 @@ export function buildBreadcrumbSchema(
     }),
   };
 }
-
-/**
- * Emits Product/Offer JSON-LD ONLY when live checkout is verified and
- * at least one approved dual-jurisdiction book + confirmed tier exist.
- */
-export function buildConditionalProductOfferSchema(
-  books: readonly BookRecord[],
-  tier: OfferTier | undefined,
-  env: {
-    checkoutFlagEnabled: boolean;
-    hasPaymentCredentials: boolean;
-    hasDeliveryUrl: boolean;
-  },
-): Record<string, unknown> | null {
-  if (!tier || tier.status !== "confirmed") {
-    return null;
-  }
-  if (!canActivateLiveCheckout(books, env)) {
-    return null;
-  }
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: `${siteConfig.brandName} — ${tier.name}`,
-    description: tier.summary,
-    brand: {
-      "@type": "Brand",
-      name: siteConfig.brandName,
-    },
-    offers: {
-      "@type": "Offer",
-      url: `${siteConfig.siteUrl}/library`,
-      priceCurrency: tier.currency,
-      price: String(tier.priceInr),
-      availability: "https://schema.org/InStock",
-    },
-  };
-}
-

@@ -7,18 +7,22 @@ const VIEWPORT_WIDTHS = [320, 375, 430, 768, 1024, 1280, 1440, 1920] as const;
 
 const CORE_ROUTES = [
   "/",
-  "/library",
+  "/catalogue",
+  "/catalogue/letters-across-the-courtyard",
   "/about",
-  "/faq",
+  "/help",
   "/contact",
+  "/privacy",
   "/terms",
-  "/copyright",
+  "/refund-policy",
+  "/legal-notices",
+  "/admin/login",
 ] as const;
 
 const SCREENSHOT_DIR = path.resolve(process.cwd(), "docs", "screenshots");
 
 test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audit", () => {
-  test("verifies zero horizontal overflow & zero console/network errors across all 8 required viewport widths", async ({
+  test("verifies zero horizontal overflow & zero console/network errors across all 8 viewport widths", async ({
     page,
   }) => {
     test.setTimeout(180_000);
@@ -44,8 +48,14 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
       const height = width < 768 ? 844 : 900;
       await page.setViewportSize({ width, height });
 
-      // Check core high-density pages at every single viewport width
-      for (const route of ["/", "/library", "/about", "/faq", "/contact"]) {
+      for (const route of [
+        "/",
+        "/catalogue",
+        "/about",
+        "/help",
+        "/contact",
+        "/legal-notices",
+      ]) {
         await page.goto(route, { waitUntil: "networkidle" });
 
         const metrics = await page.evaluate(async () => {
@@ -63,20 +73,16 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
             }
           }
           window.scrollTo({ top: 0, behavior: "instant" });
-          for (const scroller of Array.from(document.querySelectorAll('[role="region"]'))) {
-            (scroller as HTMLElement).scrollLeft = 0;
-          }
 
           const doc = document.documentElement;
-          const bodyRect = document.body.getBoundingClientRect();
           const h1Count = document.querySelectorAll("h1").length;
           const brokenImgList = imgs
             .filter((img) => !img.complete || img.naturalWidth === 0)
             .map((img) => img.getAttribute("src") || img.alt);
+
           return {
             scrollWidth: doc.scrollWidth,
             clientWidth: doc.clientWidth,
-            bodyWidth: Math.round(bodyRect.width),
             h1Count,
             brokenImages: brokenImgList.length,
             brokenImgList,
@@ -95,7 +101,6 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
         ).toBe(0);
         expect(metrics.fontsStatus).toBe("loaded");
 
-        // Capture visual verification screenshots at representative breakpoints
         if (route === "/" && width === 320) {
           await page.screenshot({
             path: path.join(SCREENSHOT_DIR, "home-320.png"),
@@ -108,27 +113,21 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
             fullPage: true,
           });
         }
-        if (route === "/library" && width === 375) {
+        if (route === "/catalogue" && width === 375) {
           await page.screenshot({
-            path: path.join(SCREENSHOT_DIR, "library-375.png"),
+            path: path.join(SCREENSHOT_DIR, "catalogue-375.png"),
             fullPage: false,
           });
         }
-        if (route === "/library" && width === 1280) {
+        if (route === "/catalogue" && width === 1280) {
           await page.screenshot({
-            path: path.join(SCREENSHOT_DIR, "library-1280.png"),
+            path: path.join(SCREENSHOT_DIR, "catalogue-1280.png"),
             fullPage: false,
           });
         }
         if (route === "/about" && width === 1280) {
           await page.screenshot({
             path: path.join(SCREENSHOT_DIR, "about-1280.png"),
-            fullPage: false,
-          });
-        }
-        if (route === "/faq" && width === 1280) {
-          await page.screenshot({
-            path: path.join(SCREENSHOT_DIR, "faq-1280.png"),
             fullPage: false,
           });
         }
@@ -168,32 +167,28 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
     }
   });
 
-  test("supports keyboard-only navigation, SkipToContent, Header Library + ₹199 CTA, and Home footer behavior", async ({
+  test("supports keyboard-only navigation, SkipToContent, mobile drawer open/Escape, and persistent footer", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // Tab once -> SkipToContent focus
     await page.keyboard.press("Tab");
     const skipLink = page.getByRole("link", { name: "Skip to main content" });
     await expect(skipLink).toBeFocused();
 
-    // Activate skip link -> lands cleanly on #main-content
     await page.keyboard.press("Enter");
-    const mainEl = page.locator("#main-content");
-    await expect(mainEl).toBeFocused();
+    await expect(page.locator("#main-content")).toBeFocused();
 
-    // Header has Library link & ₹199 Buy CTA without hamburger sidemenu; Footer shows on Home
-    const primaryNav = page.getByRole("navigation", { name: "Primary" });
-    await expect(primaryNav.getByRole("link")).toHaveCount(1);
-    await expect(primaryNav.getByRole("link", { name: "Library" })).toBeVisible();
-    await expect(
-      page.locator("header").getByRole("button", { name: /₹199/i }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: "Open navigation menu" }),
-    ).toHaveCount(0);
+    const menuBtn = page.getByRole("button", { name: /Open navigation menu/i });
+    await expect(menuBtn).toBeVisible();
+    await menuBtn.click();
+
+    const drawer = page.getByRole("dialog", { name: /Mobile navigation/i });
+    await expect(drawer).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
     await expect(page.locator("footer")).toHaveCount(1);
   });
 });

@@ -3,25 +3,28 @@ import { cn } from "@/lib/cn";
 
 export type BadgeTone =
   | "brand"
-  | "gold"
+  | "romance"
   | "success"
   | "warning"
   | "error"
+  | "info"
   | "neutral";
 
 const toneStyles: Record<BadgeTone, string> = {
   brand:
-    "bg-[var(--color-surface-brand-tint)] text-[var(--color-brand-primary)] border-[var(--color-brand-secondary)]/30",
-  gold:
-    "bg-[var(--color-surface-gold-tint)] text-[var(--color-accent-gold-ink)] border-[var(--color-accent-gold)]/40",
+    "bg-[var(--color-surface-brand-tint)] text-[var(--color-brand-primary)] border-[var(--color-brand-primary)]/25",
+  romance:
+    "bg-[var(--color-surface-accent-tint)] text-[var(--color-brand-primary)] border-[var(--color-brand-secondary)]/40",
   success:
     "bg-[var(--color-status-success-bg)] text-[var(--color-status-success-fg)] border-[var(--color-status-success-border)]",
   warning:
     "bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning-fg)] border-[var(--color-status-warning-border)]",
   error:
     "bg-[var(--color-status-error-bg)] text-[var(--color-status-error-fg)] border-[var(--color-status-error-border)]",
+  info:
+    "bg-[var(--color-status-info-bg)] text-[var(--color-status-info-fg)] border-[var(--color-status-info-border)]",
   neutral:
-    "bg-[var(--color-bg-subtle)] text-[var(--color-ink-primary)] border-[var(--color-border-subtle)]",
+    "bg-[var(--color-bg-blush)] text-[var(--color-ink-primary)] border-[var(--color-border-subtle)]",
 };
 
 export interface BadgeProps {
