@@ -1,112 +1,175 @@
-# IMPLEMENTATION_PLAN.md — Master Phased Build Roadmap
-## Project: The Better You Library
+# IMPLEMENTATION_PLAN.md — Website Transformation Roadmap
 
-> **Operating Rule:** Work sequentially from Phase 0 → Phase 6. Stop after each phase, deliver the Mandatory Phase Completion Report, and obtain explicit written user approval before starting the next phase.
-
----
-
-## Phase Status Overview
-
-| Phase | Name | Status | Gate Approver |
-|---|---|---|---|
-| **Phase 0** | Discovery, Skill Acquisition, Visual Audit & Deep Research | **COMPLETED (2026-12-07)** — Approved / Updated w/ 180 Pay & Lead API inputs | Owner |
-| **Phase 1** | Product Specs, Design System (`DESIGN.md` → `UI_UX.md`), Architecture & SEO Blueprint | **COMPLETED (2026-12-07)** — Pending Owner Approval for Phase 2 | Owner |
-| **Phase 2** | Project Foundation, Design System Tokens, Typed Catalog & Core Responsive Shell | **COMPLETED (2026-12-07)** — Verified; Pending Owner Approval for Phase 3 | Owner |
-| **Phase 3** | End-to-End Pages, Content, Editorial Visuals & Technical SEO | **COMPLETED (2026-12-07)** — Verified; Pending Owner Approval for Phase 4 | Owner |
-| **Phase 4** | Contact Gmail Auto-Open Flow, Checkout/Waitlist Boundary & Interactive Tests | **COMPLETED (2026-12-07)** — Verified; Pending Owner Approval for Phase 5 | Owner |
-| **Phase 5** | Comprehensive Multi-Device Browser QA, Accessibility & SEO Audit | **COMPLETED (2026-12-07)** — Verified (`QA_REPORT.md`); Pending Owner Approval for Phase 6 | Owner |
-| **Phase 6** | Production Release Prep, `.env.example`, `README.md` & Owner Handover | **COMPLETED (2026-12-07)** — Verified Complete; Awaiting Owner Launch Inputs | Owner |
+**Project:** Transform *The Better You Library* into a Premium, Red-and-White Romantic Content Platform Preview (Non-Transactional, Compliance-Gated)  
+**Source Codebase:** `the-better-you-library` (Next.js 16 App Router + React 19 + TypeScript + Tailwind CSS v4)  
+**Target GitHub Remote:** `https://github.com/Prince364133/video-bundles`  
+**Prior History:** Archived in [docs/archive/EBOOK_IMPLEMENTATION_PLAN.md](archive/EBOOK_IMPLEMENTATION_PLAN.md)
 
 ---
 
-## Phase 0 — Discovery, Skill Acquisition, Visual Audit & Deep Research
-- [x] Read `PROMPT.md`, `DATA.md`, `data.txt`, and `business data.txt` completely.
-- [x] Inspect workspace for existing code, config, and image/logo files (confirmed empty repo; 0 images).
-- [x] Acquire & read relevant skills (`modern-web-guidance` 15 guides, `web-design-guidelines`, `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `a11y-debugging`, `debug-optimize-lcp`, `web-perf`, `chrome-devtools`, `frameworks-on-cloudflare`, `nextjs-on-cloudflare`). Document TLS restriction for non-cached `git clone` skills.
-- [x] Research live 2026 India->US USD payment processors, MoR US sales tax handling, USD/INR FX, ₹5,000 budget feasibility, unit economics, and 2026 Meta Ads CPA benchmarks.
-- [x] Conduct dual-jurisdiction (US + India Section 22) copyright & public-domain audit across all 29 titles + 4 PD backup candidates.
-- [x] Research US buyer search intent, competitor SERP/app landscape, and Google Search Central 2026 structured data updates.
-- [x] Author `docs/RESEARCH.md`, `docs/DECISIONS.md`, and `docs/IMPLEMENTATION_PLAN.md`.
-- [ ] **Exit Gate:** Present Phase 0 Completion Report + `[MISSING_OWNER_INPUT]` list and receive explicit approval to start Phase 1.
+## Non-Negotiable Legal & Business Constraints
+
+- **Platform Status:** **Non-transactional preview under legal, licensing, payment, and hosting review.**
+- **Explicitly Prohibited:**
+  - NO sexually explicit content, previews, trailers, thumbnails, or outbound video links.
+  - NO live checkout or payment integration for the proposed catalogue; NO ₹149 or ₹199 purchase claims; NO "40+ video catalogue available for purchase" claims.
+  - NO Google Drive delivery URLs or public video folder distribution.
+  - NO payment-provider policy workarounds or claiming the business is legally approved.
+  - NO treating an age gate as legal clearance.
+  - NO sensitive identity documents stored in `public/` or leaked in logs/client responses.
+  - NO bypassing mandatory legal, rights, performer-age, consent, or hosting-provider checks in admin workflows.
 
 ---
 
-## Phase 1 — Product Specs, Design System (`DESIGN.md` → `UI_UX.md`), Architecture & SEO Plan
-**Dependencies:** Owner approval of Phase 0 (approved December 7, 2026 with `180 Pay`, `180 Traffic Director s5nzh2c2zy`, and Drive delivery architectural notes).
-- [x] Author `docs/PRODUCT_REQUIREMENTS.md` (personas, user stories, functional & non-functional requirements, rights-gating rules, explicit exclusions, acceptance criteria).
-- [x] Author `docs/ARCHITECTURE.md` (Next.js 16 App Router + TypeScript + Tailwind CSS v4 stack architecture, SSG + Route Handlers for 180 Pay / webhooks / Drive delivery / 180 Traffic Director lead sync, typed data contracts, centralized `siteConfig`, rights-gate isolation, security/CSP/privacy guardrails).
-- [x] Author `docs/DESIGN.md` (Forest Green, Warm Ivory, Muted Gold / `#7A5923` accessible gold ink, Charcoal palette + mathematically verified **WCAG 2.2 AA Contrast Matrix**, typography, spacing, layout rules, reduced-motion rules, bespoke editorial art rules, anti-patterns).
-- [x] Author `docs/UI_UX.md` strictly governed under `docs/DESIGN.md` (IA & sitemap, end-to-end user flows, section-by-section wireframes for all pages including `/checkout/success`, **Adaptive Multi-Device UX Matrix** across Mobile `320–430px`, Tablet `768–1024px`, Laptop `1280–1440px`, Wide PC `1600–2560px+`, and full component/form/error/popup-blocked states).
-- [x] Author `docs/DESIGN_TOKENS.md` (1:1 CSS custom properties `--color-*`, `--font-*`, `--text-*`, `--space-*`, `--radius-*`, `--shadow-*`, `--z-*`, `--transition-*` mapped directly from `DESIGN.md`).
-- [x] Author `docs/SEO_STRATEGY.md` (route titles, meta descriptions, canonical URLs, single-`<h1>` hierarchy, OG/Twitter tags, `robots.txt`, `sitemap.xml`, 2026-aligned JSON-LD schemas, internal linking map, Core Web Vitals budgets).
-- [ ] **Exit Gate:** Present design direction, wireframes, tech stack summary, and remaining critical blockers (180 Pay Stripe USD/tax verification, credential rotation, Google Drive URL & rights approval, `s5nzh2c2zy` schema alignment, and support email); await explicit approval for Phase 2.
+## Phased Transformation Plan
+
+### Phase 1 — Existing Project Audit (COMPLETED — Awaiting Review Before Major Changes)
+- [x] Inspect complete repository, dependencies, routes, APIs, env vars, assets, and tests.
+- [x] Create backup branch `backup/pre-transformation` (`3eeff97`) and working branch `feat/romantic-platform-transformation`.
+- [x] Verify target remote `https://github.com/Prince364133/video-bundles` connectivity.
+- [x] Run baseline verification (`type-check`, `lint`, `vitest`, `next build`, `npm audit`).
+- [x] Deliver `docs/PROJECT_AUDIT.md`, `docs/CURRENT_ARCHITECTURE.md`, and `docs/IMPLEMENTATION_PLAN.md`.
+- [ ] **Phase 1 Gate:** Report audit and implementation plan to the user before executing architectural changes.
 
 ---
 
-## Phase 2 — Project Foundation, Design System Tokens & Core Shell
-**Dependencies:** Approved Phase 1 documents (`DESIGN.md`, `UI_UX.md`, `DESIGN_TOKENS.md`, `ARCHITECTURE.md`).
-- [x] Initialize Next.js 16 (App Router) + TypeScript + Tailwind CSS v4 + ESLint (`eslint-config-next` native flat config) + Vitest + React Testing Library + Playwright.
-- [x] Implement `src/styles/tokens.css` (1:1 parity with `docs/DESIGN_TOKENS.md`) and `src/styles/globals.css` (fluid typography, `:focus-visible` outlines, `prefers-reduced-motion`, container queries, `scroll-padding-top`, `forced-colors` support), paired with self-hosted `@fontsource-variable` `.woff2` fonts in `src/fonts/` via `next/font/local`.
-- [x] Configure `src/config/site.ts` (centralized brand constants, nav items, `NEXT_PUBLIC_SUPPORT_EMAIL` non-production `[MISSING_OWNER_INPUT]` guard, policy routes).
-- [x] Implement `src/types/library.ts`, `src/data/books.ts` (all 29 shortlist titles + 4 PD backup candidates with strict rights metadata), `src/data/categories.ts`, `src/data/packages.ts`, `src/data/faqs.ts`, and `src/lib/rights-guard.ts`.
-- [x] Build accessible UI primitives (`Button`/`ButtonLink`, `Badge`, `Card`, `Accordion`, `Input`, `Select`, `Textarea`, `Alert` with live-region roles) and responsive shell (`SkipToContent`, `Header`, accessible `<dialog>` `MobileDrawer`, `Footer`, `Container`, `SectionWrapper`, `BrandSeal`, `NavLinks`, `Breadcrumbs`).
-- [x] Write foundation unit & integration tests (`tests/unit/rights-guard.test.ts`, `tests/unit/catalog.test.ts`, `tests/integration/shell-primitives.test.tsx`) and verify `npm run lint`, `npm run type-check`, `npm run test` (15/15 passing), and `npm run build`.
-- [x] **Exit Gate:** Report Phase 2 verification output and request approval for Phase 3.
+### Phase 2 — Brand System & Visual Tokens
+**Goal:** Establish a refined, editorial red-and-white romantic brand system with WCAG 2.2 AA contrast verification and unified documentation.
+
+1. **Palette Tokens (`src/styles/tokens.css` & `src/styles/globals.css`):**
+   - Crimson: `#A30F2D` (`--color-brand-primary`; white text contrast `7.48:1` AAA)
+   - Romance Red: `#D92745` (`--color-brand-accent`; hover/accent border & active highlights)
+   - Blush White: `#FFF7F7` (`--color-bg-blush` / `--color-bg-canvas`)
+   - White: `#FFFFFF` (`--color-surface-card`)
+   - Primary Text: `#251D20` (`--color-ink-primary`; `>15:1` on white/blush)
+   - Secondary Text: `#766A6E` (`--color-ink-secondary`; verify exact contrast on `#FFFFFF` and `#FFF7F7` — note: `#766A6E` on `#FFFFFF` is `5.32:1` AA, on `#FFF7F7` is `~5.0:1` AA, passing `>= 4.5:1`; adjust supporting border/hover tokens cleanly).
+   - Deep Wine (`#6F0A1E` / `#7C0C23`) for primary hover & dark editorial footer/callout surfaces.
+   - Hairline borders (`#F0DCE0`) and control borders (`#8D7D82`) meeting WCAG 1.4.11 `>= 3:1`.
+2. **Typography & Motion:**
+   - Retain self-hosted `Newsreader` (editorial display serif), `Plus Jakarta Sans` (clean UI sans), and `JetBrains Mono` (content IDs, timestamps, audit codes).
+   - Remove the jarring multi-colored marquee strips; add restrained, purposeful CSS transitions (`150ms–220ms`, `prefers-reduced-motion` guarded).
+3. **Licensed Non-Explicit Visual Assets:**
+   - Remove stale ebook showcase banners, commercial book covers, and third-party stock images from `public/images/`.
+   - Generate original, non-explicit editorial romantic imagery (e.g., candlelit evening table, hands holding softly, rose petals on linen, architectural evening skyline) via `image-generator` or bespoke SVG/editorial compositions, stored under `public/images/editorial/`.
+4. **Phase 2 Deliverables:**
+   - `docs/BRAND_GUIDELINES.md`
+   - `docs/DESIGN_SYSTEM.md`
+   - `docs/DESIGN_TOKENS.md` (updated 1:1 with `tokens.css`)
 
 ---
 
-## Phase 3 — End-to-End Pages, Content & Technical SEO
-**Dependencies:** Approved Phase 2 foundation.
-- [x] Build bespoke original editorial visuals (`CuratedBookSpecimen`, `HeroDeviceShowcase`, `CurriculumMatrixVisual`, `GuideSampleSpecimen`) with zero scraped/fake publisher covers.
-- [x] Implement Home (`/`) with all 11 planned editorial sections adhering strictly to `docs/DESIGN.md` and `docs/UI_UX.md`.
-- [x] Implement Library Explorer (`/library`) with WAI-ARIA `tablist` collection tabs, 6-category pill filters, accessible `role="search"` input, URL-synced filter state, and transparent `RightsBadge` per title.
-- [x] Implement Bundle Detail (`/bundle`), About (`/about`), FAQ (`/faq`), Pre-Phase-4 Contact placeholder (`/contact`), branded `404` (`not-found.tsx`), and Draft Legal pages (`/terms`, `/privacy`, `/refund-policy`, `/delivery-policy`, `/copyright`) clearly flagging `[MISSING_OWNER_INPUT]` placeholders.
-- [x] Implement `src/lib/seo.ts`, per-route `Metadata`, Open Graph image (`opengraph-image.tsx`), favicon (`icon.svg`), `src/app/sitemap.ts`, `src/app/robots.ts`, and eligible JSON-LD structured data (`Organization`, `WebSite`, `CollectionPage`, `BreadcrumbList`, conditional `Product`/`Offer`).
-- [x] Run `lint`, `type-check`, unit/component tests (26/26 passing), and `build` (17/17 static routes).
-- [x] **Exit Gate:** Report Phase 3 deliverables and test results; request approval for Phase 4.
+### Phase 3 — Website Transformation (Public Pages & Editorial Content)
+**Goal:** Transform the existing storefront into a non-transactional romantic content platform preview while preserving reusable layout/form/SEO architecture.
+
+1. **Navigation & Layout Shell (`Header.tsx`, `Footer.tsx`, `site.ts`):**
+   - Replace `HomeOnlyFooter` suppression so the footer renders across all public routes (providing persistent access to policies, Help Centre, Contact, and Legal Notices).
+   - Upgrade `Header.tsx` with responsive desktop navigation + accessible `<dialog>` mobile navigation drawer (`Menu` button at `< 1024px`) linking to: Home (`/`), Catalogue (`/catalogue`), About (`/about`), Help Centre (`/help`), Contact (`/contact`), and Admin/Preview status entry.
+   - Remove sticky `Buy All 33 — ₹199` bar (`DirectCheckoutProvider`) and remove `180 Pay` SDK / unconsented `MetaPixel` scripts from `layout.tsx`.
+   - Clear "Platform Preview — Under Review" notice banner/badge.
+2. **Required Public Routes (`src/app/`):**
+   - **`/` (Homepage):**
+     - Headline: *"Stories that bring people closer."*
+     - Supporting copy: *"A thoughtfully curated destination for romance, connection and meaningful experiences."*
+     - Clear "Platform Preview • Under Legal & Licensing Review" status indicator.
+     - Editorial story pillars (Romantic Short Narratives, Meaningful Conversations, Date-Night Experiences, Relationship Craft), Editorial Standards strip, Preview Catalogue teaser (safe placeholder records), How Platform Review Works, and FAQ preview.
+     - **Zero** ₹149 or ₹199 offers, **zero** "40+ video catalogue available for purchase" claims, **zero** public video streams or Drive links.
+   - **`/about` (About Page):** Brand story, editorial curation standards, non-explicit romantic positioning, rights-first governance commitment, and pending owner entity disclosures.
+   - **`/catalogue` (Catalogue Shell — replacing `/library` ebook storefront, with `/library` either redirected or adapted cleanly):**
+     - Re-activate the orphaned `CollectionTabs` / `CategoryPills` / search UX to filter **safe placeholder editorial records** (clearly labeled as non-transactional preview records; **no playable explicit media, no public video links, no buy buttons**).
+   - **`/catalogue/[slug]` (Content Detail Template):**
+     - Safe placeholder detail page displaying content ID, category, synopsis, content descriptors, runtime/format notes (placeholder), territory & review status disclosure, and disabled future-playback/access placeholder notice.
+   - **`/help` (Help Centre — plus `/faq` redirect or alias so existing links don't break):**
+     - Searchable/categorized `<Accordion>` FAQ covering platform preview status, non-transactional policy, content standards, privacy/data handling, and reporting concerns.
+   - **`/contact` (Contact Page):**
+     - Preserve and adapt `ContactForm` (`Gmail Web Compose`, `mailto:`, clipboard copy, optional consented `/api/leads` sync) with romantic-platform inquiry topics (General Enquiry, Licensing & Creators, Privacy Request, Support, Legal Notice).
+   - **`/privacy` (Privacy Policy Placeholder for Legal Review):** Data minimization, session cookie notice, retention limits, `[MISSING_OWNER_INPUT]` legal review checklist.
+   - **`/terms` (Terms Placeholder for Legal Review):** Preview-only status, permitted non-commercial browsing, `[MISSING_OWNER_INPUT]` governing law/entity fields.
+   - **`/refund-policy` (Refund Policy Placeholder for Legal Review):** Explicitly states commerce is disabled; outlines placeholder digital refund principles awaiting counsel and payment-provider sign-off.
+   - **`/legal-notices` (Legal Reporting & Removal-Request Page — plus `/copyright` alias/redirect):**
+     - Dedicated legal notices & takedown/removal request workflow + validated server-logged removal/complaint intake endpoint (`POST /api/legal-reports`) writing an auditable record without exposing sensitive details publicly.
 
 ---
 
-## Phase 4 — Contact Gmail Auto-Open Flow, Checkout Boundary & Interactive Tests
-**Dependencies:** Approved Phase 3 pages.
-- [x] Implement `src/lib/gmail.ts` (pure RFC-safe Gmail Web Compose URL builder + `mailto:` URL builder) and `src/lib/validation.ts`.
-- [x] Implement `/contact` and reusable `ContactForm` (`ContactFormFromParams` wrapper) featuring accessible `:user-invalid` + synced `aria-invalid` + dynamic `aria-describedby` + polite `aria-live` error announcer, synchronous `window.open(gmailUrl, "_blank", "noopener,noreferrer")`, honest confirmation notice, immediate fallback card (`Open in Gmail`, `Open Default Email App`, `Copy Message to Clipboard`), and `[MISSING_OWNER_INPUT]` guard.
-- [x] Implement server-only `src/lib/traffic-director.ts` (`/api/leads` mapping live `s5nzh2c2zy` form schema dynamically without inventing phone digits) and `src/lib/one-eighty-pay.ts` + fail-closed `/api/checkout/session`, `/api/webhooks/180` (`timingSafeEqual` HMAC verification), `/api/delivery`, `CheckoutBoundaryPanel`, and `/checkout/success` (`noindex, nofollow`).
-- [x] Write comprehensive Vitest unit & integration tests covering Gmail URL encoding, validation, server CRM/180 Pay/HMAC/delivery boundaries, popup-blocked fallbacks, clipboard copy action, and mobile drawer/tabs/filters (38/38 tests passing).
-- [x] Run full unit/integration test suite, `lint`, `type-check`, and `build`.
-- [x] **Exit Gate:** Report Phase 4 results and request approval for Phase 5.
+### Phase 4 — Catalogue Administration (`/admin` & Governance Engine)
+**Goal:** Build a fail-closed catalogue administration interface enforcing the mandatory 8-state review lifecycle and non-bypassable compliance checks.
+
+1. **Catalogue Record Schema (`src/types/catalogue.ts`):**
+   - `id` (Unique content ID, e.g., `CR-0001`), `slug`, `internalTitle`, `publicTitle`, `description`, `category`, `contentSource` (creator/licensor)
+   - `rightsDocumentationStatus`: `"NOT_SUBMITTED" | "PENDING_REVIEW" | "VERIFIED" | "EXPIRED" | "REJECTED"`
+   - `performerAgeVerificationStatus`: `"NOT_VERIFIED" | "PENDING_REVIEW" | "VERIFIED" | "FAILED"`
+   - `consentDocumentStatus`: `"NOT_SUBMITTED" | "PENDING_REVIEW" | "VERIFIED" | "REVOKED"`
+   - `legalReviewStatus`: `"NOT_REVIEWED" | "IN_REVIEW" | "CLEARED" | "FLAGGED"`
+   - `approvedTerritories`: `string[]` (e.g., `["IN"]`, `[]` by default)
+   - `hostingProviderApprovalStatus`: `"NOT_REQUESTED" | "PENDING" | "APPROVED" | "DENIED"`
+   - `publicationStatus`: `"DRAFT" | "UNDER_REVIEW" | "LEGAL_REVIEW" | "PROVIDER_REVIEW" | "APPROVED" | "REJECTED" | "SUSPENDED" | "REMOVED"` (every new record **strictly defaults to `DRAFT`**)
+   - `removalStatus`: `"ACTIVE" | "SUSPENDED" | "REMOVED"`
+   - `restrictedEvidenceRef` (internal ID pointing to restricted private store, never a `public/` URL)
+   - `isPreviewPlaceholder`: `boolean`
+   - `createdAt`, `updatedAt`, `updatedBy`
+2. **Non-Bypassable Transition & Publication Guard (`src/lib/catalogue-governance.ts`):**
+   - Pure server-enforced state machine validating every transition.
+   - **Hard Rule:** Transitioning to `APPROVED` (and `isPublishable(record)`) is **impossible** — even for a `SUPER_ADMIN` — unless ALL of the following hold simultaneously:
+     1. `rightsDocumentationStatus === "VERIFIED"`
+     2. `performerAgeVerificationStatus === "VERIFIED"`
+     3. `consentDocumentStatus === "VERIFIED"`
+     4. `legalReviewStatus === "CLEARED"`
+     5. `approvedTerritories.length > 0`
+     6. `hostingProviderApprovalStatus === "APPROVED"`
+     7. `removalStatus === "ACTIVE"`
+   - Any missing, expired, flagged, revoked, or suspended check automatically blocks `APPROVED` and prevents publication.
+   - Even when `APPROVED`, public video playback/checkout remains disabled platform-wide while commerce/publishing flags are locked (`PREVIEW_ONLY_LOCK = true`).
+3. **Admin Catalogue UI (`/admin` & `/admin/login`):**
+   - Authenticated admin dashboard listing all catalogue items with status filters, create-record form (defaults to `DRAFT`), compliance checklist inspector, state-transition controls with mandatory reason/note, takedown/suspend button, restricted document reference viewer (role-gated), and live **Audit Log** viewer.
 
 ---
 
-## Phase 5 — Comprehensive QA, Multi-Device Browser Testing, SEO & Accessibility Audit
-**Dependencies:** Approved Phase 4 implementation.
-- [x] Run full static verification (`lint`, `type-check`, `vitest`, production `build`).
-- [x] Execute Playwright E2E + visual verification across all 8 required widths: **`320px`, `375px`, `430px`, `768px`, `1024px`, `1280px`, `1440px`, `1920px`**:
-  - Zero horizontal overflow (`scrollWidth <= innerWidth`)
-  - Zero console errors, zero uncaught page errors, zero unexpected 4xx/5xx responses
-  - Keyboard-only navigation & visible focus indicator checks (`SkipToContent`, `<dialog>` drawer Esc dismiss, `tablist`)
-  - Verified `/contact` validation focus trap + clipboard recovery, `/bundle` fail-closed boundary, and zero exposed unapproved downloads
-- [x] Run automated accessibility (`@axe-core/playwright` across 16 mobile/desktop scans -> `0` violations) and real Chromium Performance API Web Vitals checks (`CLS = 0` on `/` & `/library`); verify rendered HTML `<title>`, `<meta>`, canonicals, `og:image`, JSON-LD, `/sitemap.xml`, `/robots.txt`, and `404` page.
-- [x] Fix discovered defects (`@layer base` CSS cascade contrast, `320px` grid `min-w-0` + keyboard-focusable scroll regions, `library` server `searchParams` eliminating `0.28` CLS, explicit `og:image`) and re-run all checks cleanly.
-- [x] Record exact commands, real outputs, and screenshot paths in `docs/QA_REPORT.md`.
-- [x] **Exit Gate:** Present `docs/QA_REPORT.md` and request approval for Phase 6.
+### Phase 5 — Backend, Persistence, Security & Access Control
+**Goal:** Implement production-grade server-side security controls reusing Next.js Route Handlers and `src/proxy.ts`.
+
+1. **Authentication & Secure Session Management (`src/lib/auth.ts`):**
+   - Role-based access control (`ADMIN`, `LEGAL_REVIEWER`, `CATALOGUE_EDITOR`, `VIEWER`).
+   - Password hashing via Node `crypto.scryptSync` + per-user random salt + `timingSafeEqual` verification (credentials provisioned via server environment variables / hashed seed config — never hardcoded plaintext passwords in source).
+   - Signed HTTP-only, `SameSite=Lax`, `Secure` (in prod), `Path=/` session cookies using HMAC SHA-256 (`AUTH_SESSION_SECRET`) with expiration, session ID rotation on login, and logout revocation list.
+   - Protected `/admin` routes guarded in `src/proxy.ts` AND inside every Server Component / Route Handler (defense in depth — never rely on proxy or frontend hiding alone).
+2. **Server-Side Persistence & Restricted Document Access (`src/lib/server/`):**
+   - Private file-backed transactional store (`private-data/`, excluded from git via `.gitignore`, never in `public/`) behind a clean repository interface (`CatalogueRepository`, `AuditLogRepository`, `LegalReportRepository`, `RestrictedDocRepository`), safely falling back to `os.tmpdir()` if deployed on a read-only filesystem (documented transparently in `KNOWN_LIMITATIONS.md`).
+   - Restricted document endpoint `GET /api/admin/documents/[docId]` & `POST /api/admin/documents` requiring authenticated `ADMIN` or `LEGAL_REVIEWER` role, returning `X-Content-Type-Options: nosniff`, `Cache-Control: no-store`, and recording every document access in the audit log.
+   - **Data Minimization:** Store only non-PII compliance status + evidence reference metadata; never store raw government IDs or sensitive biometric/identity scans in `public/` or logs.
+3. **Audit Logging (`src/lib/server/audit.ts`):**
+   - Append-only structured audit records (`id`, `timestamp`, `actorId`, `actorRole`, `action`, `targetId`, `previousState`, `nextState`, `reason`, `ipHash` / `requestId`) for logins, logouts, catalogue creates/edits, approval/rejection/suspension/removal transitions, restricted document reads, and legal report submissions.
+4. **Input Validation, Rate Limiting & Security Headers:**
+   - Strict schema validation (`src/lib/validation.ts`) on all API routes (`POST /api/auth/login`, `/api/admin/catalogue`, `/api/admin/catalogue/[id]/transition`, `/api/admin/documents`, `/api/legal-reports`, `/api/leads`).
+   - Sliding-window rate limiter (`src/lib/server/rate-limit.ts`) protecting login (brute-force mitigation), legal reporting, and lead endpoints (`429 Too Many Requests` with `Retry-After`).
+   - Hardened `next.config.ts` headers including strict `Content-Security-Policy` (`default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`.
+   - Safe, non-leaking error handling (generic messages to clients, zero stack traces/secrets/PII in server responses or logs).
+5. **Backup & Recovery Documentation:** Included in `DEPLOYMENT_GUIDE.md` & `SECURITY_REVIEW.md`.
 
 ---
 
-## Phase 6 — Production Release Preparation & Owner Handover
-**Dependencies:** Approved Phase 5 QA sign-off.
-- [x] Audit `.env.example`, `.gitignore`, and workspace files; confirm zero hardcoded secrets/PII (`ZERO_SECRET_MATCHES`) and verify final clean `npm run build` and test runs.
-- [x] Author complete `README.md` (local dev, environment variables, testing commands, rights-ledger approval workflow, Cloudflare Workers / Vercel deployment steps).
-- [x] Deliver actionable **Owner Launch Checklist** (confirming support email, rotating credentials into encrypted env/secrets, updating `s5nzh2c2zy` schema, completing US + India rights approvals in `src/data/books.ts`, confirming 180 Pay USD Stripe/tax readiness, supplying cleared `APPROVED_LIBRARY_DELIVERY_URL`, and optional domain purchase).
-- [x] **Compliance Hold:** Zero live deployment executed and ₹0 spent without explicit owner instruction.
+### Phase 6 — Commerce & Video Delivery Lockdown
+**Goal:** Guarantee zero active checkout, zero payment gateway bypass, and zero explicit media delivery.
+
+1. **Disabled Commerce Layer:**
+   - Remove `180 Pay` `<Script>` injection from `src/app/layout.tsx` and remove sticky `Buy ₹199` UI (`DirectCheckoutProvider`).
+   - Lock `POST /api/checkout/session`, `POST /api/webhooks/180`, `GET /api/delivery`, and `/checkout/success` to fail closed (`503 Service Unavailable — Commerce and publishing are disabled pending legal, payment, and hosting-provider written approvals`).
+   - Replace `APPROVED_LIBRARY_DELIVERY_URL` (Google Drive) resolution with an explicit hard block (`deliveryUrl` is never returned; Drive delivery is permanently removed).
+2. **Clearly Marked Integration Placeholders:**
+   - Build a read-only **Integration Readiness Matrix** inside `/admin/integrations` (and safe placeholder component on `/catalogue/[slug]`) showing that Payment Processor (`Pending Written Compliance Approval`), Media Hosting (`Pending Written Acceptable-Use Approval`), and Legal Counsel Sign-Off (`Pending`) are all `DISABLED / NOT APPROVED`.
 
 ---
 
-## Phase 7 — Three-Bundle INR (`₹499` / `₹999` / `₹1,499`), Generated Art & Book Detail Sheet Upgrade — **COMPLETED (2026-12-07)**
-**Compliance Rules Retained:** Zero scraped commercial covers (bespoke generated bundle art + typographic archival cards only), non-"Banned" accurate editorial tags (`Hidden Shelf • Deep Psychology` / `Top Self-Help`), zero fabricated page counts/Hindi translations, and fail-closed `rights-guard` protection on live downloads.
-- [x] Generate bespoke editorial artwork (`public/images/bundle-iconic-15.jpg`, `bundle-hidden-shelf.png`, `bundle-complete-29.png`).
-- [x] Refactor catalog presentation & badges (`Top Self-Help • Iconic 15`, `Hidden Shelf • Deep Psychology`, `Classic Public-Domain Candidate`), adding `supportedLanguages: ["English", "Hindi"]` metadata slot and non-fabricated `pageCountLabel` (`pagesVerified`).
-- [x] Configure 3 structured INR bundle SKUs (`₹499` for 15 Books, `₹999` for 14 Books, `₹1,499` for All 29 Books) with dedicated clickable `/bundle/[slug]` pages listing exact included titles, language options, page status, and checkout intake.
-- [x] Build accessible interactive `<dialog>` **Book Detail Bottom Sheet** on card click (overview, themes, page count status, interactive `English` / `Hindi` language toggle, and bundle links).
-- [x] Upgrade checkout intake (`Full Name`, `Phone Number`, `Email`, `Preferred Language`) forwarding selected bundle + language into `/api/checkout/session` (`180 Pay`) and `/api/leads` -> `/checkout/success` Thank You + delivery/email automation confirmation page.
-- [x] Update & run full Vitest suite (`41/41` passing), `lint`, `type-check`, `next build`, and Playwright multi-device E2E (`7/7` passing across 8 viewports and 22 Axe scans).
+### Phase 7 — Quality Assurance, Documentation & GitHub Push
+**Goal:** Run comprehensive automated & manual QA, verify all acceptance criteria, author compliance/deployment documentation, and push cleanly to `https://github.com/Prince364133/video-bundles`.
+
+1. **Testing Scope:**
+   - Unit tests: catalogue state machine (all 8 states + non-bypassable approval gates), auth password hashing & HMAC sessions, rate limiting, input validation, audit log append integrity, disabled commerce/delivery endpoints.
+   - Integration tests: all public pages, `/admin` RBAC enforcement, form validation & error states, Gmail/lead flow.
+   - Playwright E2E + `@axe-core/playwright` across desktop (`1440px`, `1280px`), tablet (`768px`, `1024px`), and mobile (`320px`, `375px`, `430px`): navigation, all routes, keyboard accessibility, zero console/page errors, zero horizontal overflow, broken links, zero explicit/ebook/₹149/₹199/Drive leaks.
+   - `npm run lint`, `npm run type-check`, `npm run test`, `npm run build`, `npm audit`.
+2. **Phase 7 Documentation Deliverables:**
+   - `docs/QA_REPORT.md`
+   - `docs/SECURITY_REVIEW.md`
+   - `docs/DEPLOYMENT_GUIDE.md` (including backup & recovery procedures)
+   - `docs/KNOWN_LIMITATIONS.md`
+3. **GitHub Push:**
+   - Verify clean working tree, zero committed `.env` secrets or `private-data/` artifacts, merge/prepare clean branch, and push to `https://github.com/Prince364133/video-bundles`.
